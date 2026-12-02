@@ -1,0 +1,963 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/props/workstation.tscn" id="1_ws"]
+[ext_resource type="PackedScene" path="res://scenes/props/chair_office.tscn" id="2_chair"]
+[ext_resource type="PackedScene" uid="uid://bypoi3yrbqo45" path="res://models/House plant by Poly by Google - 3qh9saogdJd.glb" id="3_plant"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_Carpet"]
+albedo_color = Color(0.90, 0.86, 0.78, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_Wall"]
+albedo_color = Color(0.92, 0.89, 0.84, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="Mat_Ceil"]
+albedo_color = Color(0.98, 0.98, 0.99, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_Walnut"]
+albedo_color = Color(0.96, 0.96, 0.98, 1)
+roughness = 0.35
+metallic = 0.05
+
+[sub_resource type="StandardMaterial3D" id="Mat_WalnutDark"]
+albedo_color = Color(0.92, 0.92, 0.95, 1)
+roughness = 0.40
+
+[sub_resource type="StandardMaterial3D" id="Mat_Glass"]
+albedo_color = Color(0.85, 0.92, 0.98, 0.08)
+roughness = 0.02
+metallic = 0.1
+transparency = 1
+
+[sub_resource type="StandardMaterial3D" id="Mat_FrameDark"]
+albedo_color = Color(0.10, 0.10, 0.12, 1)
+roughness = 0.18
+metallic = 0.88
+
+[sub_resource type="StandardMaterial3D" id="Mat_Alum"]
+albedo_color = Color(0.75, 0.75, 0.78, 1)
+roughness = 0.12
+metallic = 0.90
+
+[sub_resource type="StandardMaterial3D" id="Mat_LED"]
+albedo_color = Color(0.98, 0.98, 1.0, 1)
+roughness = 0.95
+emission_enabled = true
+emission = Color(0.95, 0.96, 1.0, 1)
+emission_energy_multiplier = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_Ext"]
+albedo_color = Color(0.85, 0.08, 0.08, 1)
+roughness = 0.2
+metallic = 0.4
+
+[sub_resource type="StandardMaterial3D" id="Mat_CabHandle"]
+albedo_color = Color(0.15, 0.15, 0.18, 1)
+roughness = 0.25
+metallic = 0.7
+
+[sub_resource type="StandardMaterial3D" id="Mat_BlackCabinet"]
+albedo_color = Color(0.08, 0.09, 0.10, 1)
+roughness = 0.30
+metallic = 0.35
+
+[sub_resource type="BoxShape3D" id="Shape_Floor"]
+size = Vector3(16, 0.2, 12)
+
+[sub_resource type="BoxShape3D" id="Shape_WallS"]
+size = Vector3(6.5, 3, 0.2)
+
+[sub_resource type="BoxShape3D" id="Shape_WallW"]
+size = Vector3(0.2, 3, 12)
+
+[sub_resource type="BoxShape3D" id="Shape_GlassFull"]
+size = Vector3(16, 3, 0.1)
+
+[sub_resource type="BoxShape3D" id="Shape_Cabinet"]
+size = Vector3(0.8, 1.8, 0.45)
+
+[sub_resource type="BoxShape3D" id="Shape_BlackCabinet"]
+size = Vector3(2.6, 0.78, 0.6)
+
+[sub_resource type="BoxShape3D" id="Shape_Ext"]
+size = Vector3(0.2, 0.5, 0.2)
+
+[sub_resource type="BoxMesh" id="Mesh_Floor"]
+size = Vector3(16, 0.2, 12)
+
+[sub_resource type="BoxMesh" id="Mesh_WallS"]
+size = Vector3(6.5, 3, 0.2)
+
+[sub_resource type="BoxMesh" id="Mesh_WallW"]
+size = Vector3(0.2, 3, 12)
+
+[sub_resource type="BoxMesh" id="Mesh_GlassFull"]
+size = Vector3(16, 3, 0.08)
+
+[sub_resource type="BoxMesh" id="Mesh_MullV"]
+size = Vector3(0.06, 3, 0.06)
+
+[sub_resource type="BoxMesh" id="Mesh_MullH"]
+size = Vector3(16, 0.06, 0.06)
+
+[sub_resource type="BoxMesh" id="Mesh_Divider"]
+size = Vector3(9.6, 0.35, 0.04)
+
+[sub_resource type="BoxMesh" id="Mesh_SideDivider"]
+size = Vector3(0.04, 0.35, 1.20)
+
+[sub_resource type="BoxMesh" id="Mesh_Cabinet"]
+size = Vector3(0.8, 1.8, 0.45)
+
+[sub_resource type="BoxMesh" id="Mesh_BlackCabinet"]
+size = Vector3(2.6, 0.78, 0.6)
+
+[sub_resource type="BoxMesh" id="Mesh_CabHandle"]
+size = Vector3(0.03, 0.18, 0.03)
+
+[sub_resource type="BoxMesh" id="Mesh_LED"]
+size = Vector3(1.2, 0.04, 0.4)
+
+[sub_resource type="BoxMesh" id="Mesh_DoorFrameH"]
+size = Vector3(3.0, 0.12, 0.08)
+
+[sub_resource type="BoxMesh" id="Mesh_DoorFrameV"]
+size = Vector3(0.08, 3.0, 0.08)
+
+[sub_resource type="CylinderMesh" id="Mesh_ExtBody"]
+top_radius = 0.08
+bottom_radius = 0.08
+height = 0.42
+
+[sub_resource type="CylinderMesh" id="Mesh_ExtTop"]
+top_radius = 0.025
+bottom_radius = 0.06
+height = 0.08
+
+[sub_resource type="BoxShape3D" id="Shape_WallE1"]
+size = Vector3(0.2, 3.0, 1.0)
+
+[sub_resource type="BoxShape3D" id="Shape_WallE2"]
+size = Vector3(0.2, 3.0, 4.5)
+
+[sub_resource type="BoxShape3D" id="Shape_WallE3"]
+size = Vector3(0.2, 3.0, 2.5)
+
+[sub_resource type="BoxMesh" id="Mesh_WallE1"]
+size = Vector3(0.2, 3.0, 1.0)
+
+[sub_resource type="BoxMesh" id="Mesh_WallE2"]
+size = Vector3(0.2, 3.0, 4.5)
+
+[sub_resource type="BoxMesh" id="Mesh_WallE3"]
+size = Vector3(0.2, 3.0, 2.5)
+
+[sub_resource type="BoxMesh" id="Mesh_EastDoorV"]
+size = Vector3(0.08, 3.0, 0.08)
+
+[sub_resource type="BoxMesh" id="Mesh_EastDoorH"]
+size = Vector3(0.08, 0.08, 2.0)
+
+[sub_resource type="StandardMaterial3D" id="Mat_Dustbin"]
+albedo_color = Color(0.18, 0.18, 0.20, 1)
+roughness = 0.70
+metallic = 0.15
+
+[sub_resource type="CylinderMesh" id="Mesh_Dustbin"]
+top_radius = 0.18
+bottom_radius = 0.15
+height = 0.55
+
+[sub_resource type="BoxShape3D" id="Shape_Dustbin"]
+size = Vector3(0.36, 0.55, 0.36)
+
+[sub_resource type="StandardMaterial3D" id="Mat_DustbinRim"]
+albedo_color = Color(0.22, 0.22, 0.24, 1)
+roughness = 0.40
+metallic = 0.30
+
+[sub_resource type="CylinderMesh" id="Mesh_DustbinRim"]
+top_radius = 0.19
+bottom_radius = 0.18
+height = 0.03
+
+[sub_resource type="BoxMesh" id="Mesh_Printer"]
+size = Vector3(0.5, 0.22, 0.4)
+
+[sub_resource type="StandardMaterial3D" id="Mat_Printer"]
+albedo_color = Color(0.15, 0.15, 0.17, 1)
+roughness = 0.50
+metallic = 0.20
+
+[sub_resource type="BoxMesh" id="Mesh_PrinterTray"]
+size = Vector3(0.35, 0.02, 0.20)
+
+[sub_resource type="BoxMesh" id="Mesh_CoffeeMaker"]
+size = Vector3(0.28, 0.32, 0.22)
+
+[sub_resource type="StandardMaterial3D" id="Mat_CoffeeMaker"]
+albedo_color = Color(0.12, 0.12, 0.14, 1)
+roughness = 0.30
+metallic = 0.50
+
+[sub_resource type="BoxMesh" id="Mesh_CoffeePot"]
+size = Vector3(0.14, 0.12, 0.10)
+
+[sub_resource type="StandardMaterial3D" id="Mat_CoffeePot"]
+albedo_color = Color(0.15, 0.15, 0.17, 1)
+roughness = 0.08
+metallic = 0.80
+
+[sub_resource type="CylinderMesh" id="Mesh_CoffeeMug"]
+top_radius = 0.03
+bottom_radius = 0.025
+height = 0.06
+
+[sub_resource type="StandardMaterial3D" id="Mat_CoffeeMug"]
+albedo_color = Color(0.95, 0.95, 0.97, 1)
+roughness = 0.15
+metallic = 0.05
+
+[sub_resource type="CylinderMesh" id="Mesh_ClockFace"]
+top_radius = 0.30
+bottom_radius = 0.30
+height = 0.04
+
+[sub_resource type="CylinderMesh" id="Mesh_ClockRim"]
+top_radius = 0.33
+bottom_radius = 0.33
+height = 0.04
+
+[sub_resource type="BoxMesh" id="Mesh_ClockHourHand"]
+size = Vector3(0.03, 0.008, 0.14)
+
+[sub_resource type="BoxMesh" id="Mesh_ClockMinuteHand"]
+size = Vector3(0.02, 0.008, 0.21)
+
+[sub_resource type="BoxMesh" id="Mesh_ClockSecondHand"]
+size = Vector3(0.01, 0.006, 0.24)
+
+[sub_resource type="StandardMaterial3D" id="Mat_ClockFace"]
+albedo_color = Color(0.97, 0.97, 0.97, 1)
+roughness = 0.80
+
+[sub_resource type="StandardMaterial3D" id="Mat_ClockRim"]
+albedo_color = Color(0.10, 0.10, 0.12, 1)
+roughness = 0.30
+metallic = 0.50
+
+[sub_resource type="StandardMaterial3D" id="Mat_ClockHand"]
+albedo_color = Color(0.08, 0.08, 0.10, 1)
+roughness = 0.30
+
+[sub_resource type="StandardMaterial3D" id="Mat_ClockSecondHand"]
+albedo_color = Color(0.80, 0.10, 0.08, 1)
+roughness = 0.40
+
+[sub_resource type="CylinderShape3D" id="Shape_Clock"]
+radius = 0.33
+height = 0.06
+
+[node name="OpenOffice" type="Node3D"]
+
+[node name="Structure" type="Node3D" parent="."]
+
+[node name="Floor" type="StaticBody3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+
+[node name="Col" type="CollisionShape3D" parent="Structure/Floor"]
+shape = SubResource("Shape_Floor")
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/Floor"]
+mesh = SubResource("Mesh_Floor")
+surface_material_override/0 = SubResource("Mat_Carpet")
+
+[node name="Ceiling" type="StaticBody3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1, 0)
+
+[node name="Col" type="CollisionShape3D" parent="Structure/Ceiling"]
+shape = SubResource("Shape_Floor")
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/Ceiling"]
+mesh = SubResource("Mesh_Floor")
+surface_material_override/0 = SubResource("Mat_Ceil")
+
+[node name="WinWall" type="StaticBody3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -6.05)
+
+[node name="Col" type="CollisionShape3D" parent="Structure/WinWall"]
+shape = SubResource("Shape_GlassFull")
+
+[node name="Glass" type="MeshInstance3D" parent="Structure/WinWall"]
+mesh = SubResource("Mesh_GlassFull")
+surface_material_override/0 = SubResource("Mat_Glass")
+
+[node name="MullV1" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 1.5, -6.05)
+mesh = SubResource("Mesh_MullV")
+surface_material_override/0 = SubResource("Mat_FrameDark")
+
+[node name="MullV2" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.5, -6.05)
+mesh = SubResource("Mesh_MullV")
+surface_material_override/0 = SubResource("Mat_FrameDark")
+
+[node name="MullV3" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -6.05)
+mesh = SubResource("Mesh_MullV")
+surface_material_override/0 = SubResource("Mat_FrameDark")
+
+[node name="MullV4" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.5, -6.05)
+mesh = SubResource("Mesh_MullV")
+surface_material_override/0 = SubResource("Mat_FrameDark")
+
+[node name="MullV5" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.5, -6.05)
+mesh = SubResource("Mesh_MullV")
+surface_material_override/0 = SubResource("Mat_FrameDark")
+
+[node name="MullH" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -6.05)
+mesh = SubResource("Mesh_MullH")
+surface_material_override/0 = SubResource("Mat_FrameDark")
+
+[node name="WallS_L" type="StaticBody3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.75, 1.5, 6.1)
+
+[node name="Col" type="CollisionShape3D" parent="Structure/WallS_L"]
+shape = SubResource("Shape_WallS")
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/WallS_L"]
+mesh = SubResource("Mesh_WallS")
+surface_material_override/0 = SubResource("Mat_Wall")
+
+[node name="WallS_R" type="StaticBody3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.75, 1.5, 6.1)
+
+[node name="Col" type="CollisionShape3D" parent="Structure/WallS_R"]
+shape = SubResource("Shape_WallS")
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/WallS_R"]
+mesh = SubResource("Mesh_WallS")
+surface_material_override/0 = SubResource("Mat_Wall")
+
+[node name="DoorS_Top" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.94, 6.06)
+mesh = SubResource("Mesh_DoorFrameH")
+surface_material_override/0 = SubResource("Mat_Alum")
+
+[node name="DoorS_L" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 1.5, 6.06)
+mesh = SubResource("Mesh_DoorFrameV")
+surface_material_override/0 = SubResource("Mat_Alum")
+
+[node name="DoorS_R" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 1.5, 6.06)
+mesh = SubResource("Mesh_DoorFrameV")
+surface_material_override/0 = SubResource("Mat_Alum")
+
+[node name="WallW" type="StaticBody3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 1.5, 0)
+
+[node name="Col" type="CollisionShape3D" parent="Structure/WallW"]
+shape = SubResource("Shape_WallW")
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/WallW"]
+mesh = SubResource("Mesh_WallW")
+surface_material_override/0 = SubResource("Mat_Wall")
+
+[node name="Desks" type="Node3D" parent="."]
+
+[node name="WS_R1S1" parent="Desks" instance=ExtResource("1_ws")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0, -2.18)
+
+[node name="WS_R1S2" parent="Desks" instance=ExtResource("1_ws")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0, 0, -2.18)
+
+[node name="WS_R1S3" parent="Desks" instance=ExtResource("1_ws")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 0, -2.18)
+
+[node name="WS_R1S4" parent="Desks" instance=ExtResource("1_ws")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0, -2.18)
+
+[node name="WS_R1S5" parent="Desks" instance=ExtResource("1_ws")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, -2.18)
+
+[node name="WS_R1S6" parent="Desks" instance=ExtResource("1_ws")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0, -2.18)
+
+[node name="WS_R1S7" parent="Desks" instance=ExtResource("1_ws")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0, 0, -2.18)
+
+[node name="WS_R1S8" parent="Desks" instance=ExtResource("1_ws")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0, -2.18)
+
+[node name="WS_R1N1" parent="Desks" instance=ExtResource("1_ws")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -4.2, 0, -2.82)
+
+[node name="WS_R1N2" parent="Desks" instance=ExtResource("1_ws")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -3.0, 0, -2.82)
+
+[node name="WS_R1N3" parent="Desks" instance=ExtResource("1_ws")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1.8, 0, -2.82)
+
+[node name="WS_R1N4" parent="Desks" instance=ExtResource("1_ws")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.6, 0, -2.82)
+
+[node name="WS_R1N5" parent="Desks" instance=ExtResource("1_ws")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.6, 0, -2.82)
+
+[node name="WS_R1N6" parent="Desks" instance=ExtResource("1_ws")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 1.8, 0, -2.82)
+
+[node name="WS_R1N7" parent="Desks" instance=ExtResource("1_ws")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3.0, 0, -2.82)
+
+[node name="WS_R1N8" parent="Desks" instance=ExtResource("1_ws")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4.2, 0, -2.82)
+
+[node name="Div_R1" type="MeshInstance3D" parent="Desks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.915, -2.5)
+mesh = SubResource("Mesh_Divider")
+surface_material_override/0 = SubResource("Mat_Walnut")
+
+[node name="WS_R2S1" parent="Desks" instance=ExtResource("1_ws")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0, 2.82)
+
+[node name="WS_R2S2" parent="Desks" instance=ExtResource("1_ws")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0, 0, 2.82)
+
+[node name="WS_R2S3" parent="Desks" instance=ExtResource("1_ws")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 0, 2.82)
+
+[node name="WS_R2S4" parent="Desks" instance=ExtResource("1_ws")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0, 2.82)
+
+[node name="WS_R2S5" parent="Desks" instance=ExtResource("1_ws")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, 2.82)
+
+[node name="WS_R2S6" parent="Desks" instance=ExtResource("1_ws")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0, 2.82)
+
+[node name="WS_R2S7" parent="Desks" instance=ExtResource("1_ws")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0, 0, 2.82)
+
+[node name="WS_R2S8" parent="Desks" instance=ExtResource("1_ws")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0, 2.82)
+
+[node name="WS_R2N1" parent="Desks" instance=ExtResource("1_ws")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -4.2, 0, 2.18)
+
+[node name="WS_R2N2" parent="Desks" instance=ExtResource("1_ws")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -3.0, 0, 2.18)
+
+[node name="WS_R2N3" parent="Desks" instance=ExtResource("1_ws")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1.8, 0, 2.18)
+
+[node name="WS_R2N4" parent="Desks" instance=ExtResource("1_ws")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.6, 0, 2.18)
+
+[node name="WS_R2N5" parent="Desks" instance=ExtResource("1_ws")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.6, 0, 2.18)
+
+[node name="WS_R2N6" parent="Desks" instance=ExtResource("1_ws")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 1.8, 0, 2.18)
+
+[node name="WS_R2N7" parent="Desks" instance=ExtResource("1_ws")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3.0, 0, 2.18)
+
+[node name="WS_R2N8" parent="Desks" instance=ExtResource("1_ws")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4.2, 0, 2.18)
+
+[node name="Div_R2" type="MeshInstance3D" parent="Desks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.915, 2.5)
+mesh = SubResource("Mesh_Divider")
+surface_material_override/0 = SubResource("Mat_Walnut")
+
+[node name="Chairs" type="Node3D" parent="."]
+
+[node name="CH_R1S1" parent="Chairs" instance=ExtResource("2_chair")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -4.2, 0, -1.5)
+
+[node name="CH_R1S2" parent="Chairs" instance=ExtResource("2_chair")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -3.0, 0, -1.5)
+
+[node name="CH_R1S3" parent="Chairs" instance=ExtResource("2_chair")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1.8, 0, -1.5)
+
+[node name="CH_R1S4" parent="Chairs" instance=ExtResource("2_chair")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.6, 0, -1.5)
+
+[node name="CH_R1S5" parent="Chairs" instance=ExtResource("2_chair")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.6, 0, -1.5)
+
+[node name="CH_R1S6" parent="Chairs" instance=ExtResource("2_chair")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 1.8, 0, -1.5)
+
+[node name="CH_R1S7" parent="Chairs" instance=ExtResource("2_chair")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3.0, 0, -1.5)
+
+[node name="CH_R1S8" parent="Chairs" instance=ExtResource("2_chair")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4.2, 0, -1.5)
+
+[node name="CH_R1N1" parent="Chairs" instance=ExtResource("2_chair")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0, -3.5)
+
+[node name="CH_R1N2" parent="Chairs" instance=ExtResource("2_chair")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0, 0, -3.5)
+
+[node name="CH_R1N3" parent="Chairs" instance=ExtResource("2_chair")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 0, -3.5)
+
+[node name="CH_R1N4" parent="Chairs" instance=ExtResource("2_chair")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0, -3.5)
+
+[node name="CH_R1N5" parent="Chairs" instance=ExtResource("2_chair")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, -3.5)
+
+[node name="CH_R1N6" parent="Chairs" instance=ExtResource("2_chair")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0, -3.5)
+
+[node name="CH_R1N7" parent="Chairs" instance=ExtResource("2_chair")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0, 0, -3.5)
+
+[node name="CH_R1N8" parent="Chairs" instance=ExtResource("2_chair")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0, -3.5)
+
+[node name="CH_R2S1" parent="Chairs" instance=ExtResource("2_chair")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -4.2, 0, 3.5)
+
+[node name="CH_R2S2" parent="Chairs" instance=ExtResource("2_chair")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -3.0, 0, 3.5)
+
+[node name="CH_R2S3" parent="Chairs" instance=ExtResource("2_chair")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1.8, 0, 3.5)
+
+[node name="CH_R2S4" parent="Chairs" instance=ExtResource("2_chair")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.6, 0, 3.5)
+
+[node name="CH_R2S5" parent="Chairs" instance=ExtResource("2_chair")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.6, 0, 3.5)
+
+[node name="CH_R2S6" parent="Chairs" instance=ExtResource("2_chair")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 1.8, 0, 3.5)
+
+[node name="CH_R2S7" parent="Chairs" instance=ExtResource("2_chair")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3.0, 0, 3.5)
+
+[node name="CH_R2S8" parent="Chairs" instance=ExtResource("2_chair")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4.2, 0, 3.5)
+
+[node name="CH_R2N1" parent="Chairs" instance=ExtResource("2_chair")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0, 1.5)
+
+[node name="CH_R2N2" parent="Chairs" instance=ExtResource("2_chair")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0, 0, 1.5)
+
+[node name="CH_R2N3" parent="Chairs" instance=ExtResource("2_chair")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 0, 1.5)
+
+[node name="CH_R2N4" parent="Chairs" instance=ExtResource("2_chair")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0, 1.5)
+
+[node name="CH_R2N5" parent="Chairs" instance=ExtResource("2_chair")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, 1.5)
+
+[node name="CH_R2N6" parent="Chairs" instance=ExtResource("2_chair")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0, 1.5)
+
+[node name="CH_R2N7" parent="Chairs" instance=ExtResource("2_chair")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0, 0, 1.5)
+
+[node name="CH_R2N8" parent="Chairs" instance=ExtResource("2_chair")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0, 1.5)
+
+[node name="Cabinets" type="Node3D" parent="."]
+
+[node name="SingleCupboard" type="StaticBody3D" parent="Cabinets"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -7.78, 0.9, 4.0)
+
+[node name="Col" type="CollisionShape3D" parent="Cabinets/SingleCupboard"]
+shape = SubResource("Shape_Cabinet")
+
+[node name="Mesh" type="MeshInstance3D" parent="Cabinets/SingleCupboard"]
+mesh = SubResource("Mesh_Cabinet")
+surface_material_override/0 = SubResource("Mat_BlackCabinet")
+
+[node name="Handle" type="MeshInstance3D" parent="Cabinets/SingleCupboard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.1, 0.24)
+mesh = SubResource("Mesh_CabHandle")
+surface_material_override/0 = SubResource("Mat_CabHandle")
+
+[node name="Plants" type="Node3D" parent="."]
+
+[node name="P_NW" parent="Plants" instance=ExtResource("3_plant")]
+transform = Transform3D(0.24, 0, 0, 0, 0.24, 0, 0, 0, 0.24, -7.2, 0, -5.2)
+
+[node name="P_NE" parent="Plants" instance=ExtResource("3_plant")]
+transform = Transform3D(0.24, 0, 0, 0, 0.24, 0, 0, 0, 0.24, 7.2, 0, -5.2)
+
+[node name="P_SW" parent="Plants" instance=ExtResource("3_plant")]
+transform = Transform3D(0.24, 0, 0, 0, 0.24, 0, 0, 0, 0.24, -7.2, 0, 5.2)
+
+[node name="P_SE" parent="Plants" instance=ExtResource("3_plant")]
+transform = Transform3D(0.24, 0, 0, 0, 0.24, 0, 0, 0, 0.24, 7.2, 0, 5.2)
+
+[node name="Lighting" type="Node3D" parent="."]
+
+[node name="LED1" type="Node3D" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 2.97, -2.5)
+
+[node name="Panel" type="MeshInstance3D" parent="Lighting/LED1"]
+mesh = SubResource("Mesh_LED")
+surface_material_override/0 = SubResource("Mat_LED")
+
+[node name="Light" type="OmniLight3D" parent="Lighting/LED1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+light_color = Color(1, 0.98, 0.95, 1)
+light_energy = 1.3
+omni_range = 7.0
+
+[node name="LED2" type="Node3D" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 2.97, 2.5)
+
+[node name="Panel" type="MeshInstance3D" parent="Lighting/LED2"]
+mesh = SubResource("Mesh_LED")
+surface_material_override/0 = SubResource("Mat_LED")
+
+[node name="Light" type="OmniLight3D" parent="Lighting/LED2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+light_color = Color(1, 0.98, 0.95, 1)
+light_energy = 1.3
+omni_range = 7.0
+
+[node name="LED3" type="Node3D" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2.97, -2.5)
+
+[node name="Panel" type="MeshInstance3D" parent="Lighting/LED3"]
+mesh = SubResource("Mesh_LED")
+surface_material_override/0 = SubResource("Mat_LED")
+
+[node name="Light" type="OmniLight3D" parent="Lighting/LED3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+light_color = Color(1, 0.98, 0.95, 1)
+light_energy = 1.3
+omni_range = 7.0
+
+[node name="LED4" type="Node3D" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2.97, 2.5)
+
+[node name="Panel" type="MeshInstance3D" parent="Lighting/LED4"]
+mesh = SubResource("Mesh_LED")
+surface_material_override/0 = SubResource("Mat_LED")
+
+[node name="Light" type="OmniLight3D" parent="Lighting/LED4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+light_color = Color(1, 0.98, 0.95, 1)
+light_energy = 1.3
+omni_range = 7.0
+
+[node name="LED5" type="Node3D" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 2.97, 0)
+
+[node name="Panel" type="MeshInstance3D" parent="Lighting/LED5"]
+mesh = SubResource("Mesh_LED")
+surface_material_override/0 = SubResource("Mat_LED")
+
+[node name="Light" type="OmniLight3D" parent="Lighting/LED5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+light_color = Color(1, 0.98, 0.95, 1)
+light_energy = 1.3
+omni_range = 7.0
+
+[node name="LED6" type="Node3D" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 2.97, 0)
+
+[node name="Panel" type="MeshInstance3D" parent="Lighting/LED6"]
+mesh = SubResource("Mesh_LED")
+surface_material_override/0 = SubResource("Mat_LED")
+
+[node name="Light" type="OmniLight3D" parent="Lighting/LED6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+light_color = Color(1, 0.98, 0.95, 1)
+light_energy = 1.3
+omni_range = 7.0
+
+[node name="Safety" type="Node3D" parent="."]
+
+[node name="Extinguisher" type="StaticBody3D" parent="Safety"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.88, 1.3, 5.0)
+
+[node name="Col" type="CollisionShape3D" parent="Safety/Extinguisher"]
+shape = SubResource("Shape_Ext")
+
+[node name="Body" type="MeshInstance3D" parent="Safety/Extinguisher"]
+mesh = SubResource("Mesh_ExtBody")
+surface_material_override/0 = SubResource("Mat_Ext")
+
+[node name="Top" type="MeshInstance3D" parent="Safety/Extinguisher"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+mesh = SubResource("Mesh_ExtTop")
+surface_material_override/0 = SubResource("Mat_FrameDark")
+
+[node name="EastWall" type="Node3D" parent="."]
+
+[node name="WallE1" type="StaticBody3D" parent="EastWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.1, 1.5, -5.5)
+
+[node name="Col" type="CollisionShape3D" parent="EastWall/WallE1"]
+shape = SubResource("Shape_WallE1")
+
+[node name="Mesh" type="MeshInstance3D" parent="EastWall/WallE1"]
+mesh = SubResource("Mesh_WallE1")
+surface_material_override/0 = SubResource("Mat_Wall")
+
+[node name="WallE2" type="StaticBody3D" parent="EastWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.1, 1.5, -0.75)
+
+[node name="Col" type="CollisionShape3D" parent="EastWall/WallE2"]
+shape = SubResource("Shape_WallE2")
+
+[node name="Mesh" type="MeshInstance3D" parent="EastWall/WallE2"]
+mesh = SubResource("Mesh_WallE2")
+surface_material_override/0 = SubResource("Mat_Wall")
+
+[node name="WallE3" type="StaticBody3D" parent="EastWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.1, 1.5, 4.75)
+
+[node name="Col" type="CollisionShape3D" parent="EastWall/WallE3"]
+shape = SubResource("Shape_WallE3")
+
+[node name="Mesh" type="MeshInstance3D" parent="EastWall/WallE3"]
+mesh = SubResource("Mesh_WallE3")
+surface_material_override/0 = SubResource("Mat_Wall")
+
+[node name="ConfDoorL" type="MeshInstance3D" parent="EastWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.1, 1.5, 1.5)
+mesh = SubResource("Mesh_EastDoorV")
+surface_material_override/0 = SubResource("Mat_Alum")
+
+[node name="Div_R1B" type="MeshInstance3D" parent="Desks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.915, -2.5)
+mesh = SubResource("Mesh_Divider")
+surface_material_override/0 = SubResource("Mat_Walnut")
+
+[node name="Div_R1_S1" type="MeshInstance3D" parent="Desks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8, 0.915, -2.5)
+mesh = SubResource("Mesh_SideDivider")
+surface_material_override/0 = SubResource("Mat_Walnut")
+
+[node name="Div_R1_S2" type="MeshInstance3D" parent="Desks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0.915, -2.5)
+mesh = SubResource("Mesh_SideDivider")
+surface_material_override/0 = SubResource("Mat_Walnut")
+
+[node name="Div_R1_S3" type="MeshInstance3D" parent="Desks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0.915, -2.5)
+mesh = SubResource("Mesh_SideDivider")
+surface_material_override/0 = SubResource("Mat_Walnut")
+
+[node name="Div_R1_S4" type="MeshInstance3D" parent="Desks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0.915, -2.5)
+mesh = SubResource("Mesh_SideDivider")
+surface_material_override/0 = SubResource("Mat_Walnut")
+
+[node name="Div_R1_S5" type="MeshInstance3D" parent="Desks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.915, -2.5)
+mesh = SubResource("Mesh_SideDivider")
+surface_material_override/0 = SubResource("Mat_Walnut")
+
+[node name="Div_R1_S6" type="MeshInstance3D" parent="Desks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0.915, -2.5)
+mesh = SubResource("Mesh_SideDivider")
+surface_material_override/0 = SubResource("Mat_Walnut")
+
+[node name="Div_R1_S7" type="MeshInstance3D" parent="Desks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0.915, -2.5)
+mesh = SubResource("Mesh_SideDivider")
+surface_material_override/0 = SubResource("Mat_Walnut")
+
+[node name="Div_R1_S8" type="MeshInstance3D" parent="Desks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0.915, -2.5)
+mesh = SubResource("Mesh_SideDivider")
+surface_material_override/0 = SubResource("Mat_Walnut")
+
+[node name="Div_R1_S9" type="MeshInstance3D" parent="Desks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 0.915, -2.5)
+mesh = SubResource("Mesh_SideDivider")
+surface_material_override/0 = SubResource("Mat_Walnut")
+
+[node name="Div_R2B" type="MeshInstance3D" parent="Desks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.915, 2.5)
+mesh = SubResource("Mesh_Divider")
+surface_material_override/0 = SubResource("Mat_Walnut")
+
+[node name="Div_R2_S1" type="MeshInstance3D" parent="Desks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8, 0.915, 2.5)
+mesh = SubResource("Mesh_SideDivider")
+surface_material_override/0 = SubResource("Mat_Walnut")
+
+[node name="Div_R2_S2" type="MeshInstance3D" parent="Desks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0.915, 2.5)
+mesh = SubResource("Mesh_SideDivider")
+surface_material_override/0 = SubResource("Mat_Walnut")
+
+[node name="Div_R2_S3" type="MeshInstance3D" parent="Desks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0.915, 2.5)
+mesh = SubResource("Mesh_SideDivider")
+surface_material_override/0 = SubResource("Mat_Walnut")
+
+[node name="Div_R2_S4" type="MeshInstance3D" parent="Desks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0.915, 2.5)
+mesh = SubResource("Mesh_SideDivider")
+surface_material_override/0 = SubResource("Mat_Walnut")
+
+[node name="Div_R2_S5" type="MeshInstance3D" parent="Desks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.915, 2.5)
+mesh = SubResource("Mesh_SideDivider")
+surface_material_override/0 = SubResource("Mat_Walnut")
+
+[node name="Div_R2_S6" type="MeshInstance3D" parent="Desks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0.915, 2.5)
+mesh = SubResource("Mesh_SideDivider")
+surface_material_override/0 = SubResource("Mat_Walnut")
+
+[node name="Div_R2_S7" type="MeshInstance3D" parent="Desks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0.915, 2.5)
+mesh = SubResource("Mesh_SideDivider")
+surface_material_override/0 = SubResource("Mat_Walnut")
+
+[node name="Div_R2_S8" type="MeshInstance3D" parent="Desks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0.915, 2.5)
+mesh = SubResource("Mesh_SideDivider")
+surface_material_override/0 = SubResource("Mat_Walnut")
+
+[node name="Div_R2_S9" type="MeshInstance3D" parent="Desks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 0.915, 2.5)
+mesh = SubResource("Mesh_SideDivider")
+surface_material_override/0 = SubResource("Mat_Walnut")
+
+[node name="ConfDoorR" type="MeshInstance3D" parent="EastWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.1, 1.5, 3.5)
+mesh = SubResource("Mesh_EastDoorV")
+surface_material_override/0 = SubResource("Mat_Alum")
+
+[node name="ConfDoorT" type="MeshInstance3D" parent="EastWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.1, 2.96, 2.5)
+mesh = SubResource("Mesh_EastDoorH")
+surface_material_override/0 = SubResource("Mat_Alum")
+
+[node name="MgrDoorL" type="MeshInstance3D" parent="EastWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.1, 1.5, -5.0)
+mesh = SubResource("Mesh_EastDoorV")
+surface_material_override/0 = SubResource("Mat_Alum")
+
+[node name="MgrDoorR" type="MeshInstance3D" parent="EastWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.1, 1.5, -3.0)
+mesh = SubResource("Mesh_EastDoorV")
+surface_material_override/0 = SubResource("Mat_Alum")
+
+[node name="MgrDoorT" type="MeshInstance3D" parent="EastWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.1, 2.96, -4.0)
+mesh = SubResource("Mesh_EastDoorH")
+surface_material_override/0 = SubResource("Mat_Alum")
+
+[node name="OfficeDecor" type="Node3D" parent="."]
+
+[node name="FireExt" type="StaticBody3D" parent="OfficeDecor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.88, 1.3, -2.5)
+
+[node name="Col" type="CollisionShape3D" parent="OfficeDecor/FireExt"]
+shape = SubResource("Shape_Ext")
+
+[node name="Body" type="MeshInstance3D" parent="OfficeDecor/FireExt"]
+mesh = SubResource("Mesh_ExtBody")
+surface_material_override/0 = SubResource("Mat_Ext")
+
+[node name="Top" type="MeshInstance3D" parent="OfficeDecor/FireExt"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+mesh = SubResource("Mesh_ExtTop")
+surface_material_override/0 = SubResource("Mat_FrameDark")
+
+[node name="Dustbin" type="StaticBody3D" parent="OfficeDecor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0.275, 5.2)
+
+[node name="Col" type="CollisionShape3D" parent="OfficeDecor/Dustbin"]
+shape = SubResource("Shape_Dustbin")
+
+[node name="Mesh" type="MeshInstance3D" parent="OfficeDecor/Dustbin"]
+mesh = SubResource("Mesh_Dustbin")
+surface_material_override/0 = SubResource("Mat_Dustbin")
+
+[node name="Rim" type="MeshInstance3D" parent="OfficeDecor/Dustbin"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.26, 0)
+mesh = SubResource("Mesh_DustbinRim")
+surface_material_override/0 = SubResource("Mat_DustbinRim")
+
+[node name="BlackCabinet" type="StaticBody3D" parent="OfficeDecor"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -7.70, 0.39, 0)
+
+[node name="Col" type="CollisionShape3D" parent="OfficeDecor/BlackCabinet"]
+shape = SubResource("Shape_BlackCabinet")
+
+[node name="Mesh" type="MeshInstance3D" parent="OfficeDecor/BlackCabinet"]
+mesh = SubResource("Mesh_BlackCabinet")
+surface_material_override/0 = SubResource("Mat_BlackCabinet")
+
+[node name="Printer" type="MeshInstance3D" parent="OfficeDecor/BlackCabinet"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0.50, 0)
+mesh = SubResource("Mesh_Printer")
+surface_material_override/0 = SubResource("Mat_Printer")
+
+[node name="PrinterTray" type="MeshInstance3D" parent="OfficeDecor/BlackCabinet"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0.39, 0.22)
+mesh = SubResource("Mesh_PrinterTray")
+surface_material_override/0 = SubResource("Mat_Printer")
+
+[node name="CoffeeMaker" type="MeshInstance3D" parent="OfficeDecor/BlackCabinet"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.55, 0)
+mesh = SubResource("Mesh_CoffeeMaker")
+surface_material_override/0 = SubResource("Mat_CoffeeMaker")
+
+[node name="CoffeePot" type="MeshInstance3D" parent="OfficeDecor/BlackCabinet"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 0.45, 0)
+mesh = SubResource("Mesh_CoffeePot")
+surface_material_override/0 = SubResource("Mat_CoffeePot")
+
+[node name="Mug2" type="MeshInstance3D" parent="OfficeDecor/BlackCabinet"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 0.42, -0.1)
+mesh = SubResource("Mesh_CoffeeMug")
+surface_material_override/0 = SubResource("Mat_CoffeeMug")
+
+[node name="WallClock" type="StaticBody3D" parent="OfficeDecor"]
+transform = Transform3D(0, 1, 0, 1, 0, 0, 0, 0, -1, -7.95, 2.2, -2.0)
+
+[node name="ClockCol" type="CollisionShape3D" parent="OfficeDecor/WallClock"]
+shape = SubResource("Shape_Clock")
+
+[node name="Rim" type="MeshInstance3D" parent="OfficeDecor/WallClock"]
+mesh = SubResource("Mesh_ClockRim")
+surface_material_override/0 = SubResource("Mat_ClockRim")
+
+[node name="Face" type="MeshInstance3D" parent="OfficeDecor/WallClock"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.005, 0)
+mesh = SubResource("Mesh_ClockFace")
+surface_material_override/0 = SubResource("Mat_ClockFace")
+
+[node name="HourHand" type="MeshInstance3D" parent="OfficeDecor/WallClock"]
+transform = Transform3D(0.5, 0, 0.866, 0, 1, 0, -0.866, 0, 0.5, 0.04, 0.023, 0.02)
+mesh = SubResource("Mesh_ClockHourHand")
+surface_material_override/0 = SubResource("Mat_ClockHand")
+
+[node name="MinuteHand" type="MeshInstance3D" parent="OfficeDecor/WallClock"]
+transform = Transform3D(0.966, 0, -0.259, 0, 1, 0, 0.259, 0, 0.966, -0.02, 0.026, 0.07)
+mesh = SubResource("Mesh_ClockMinuteHand")
+surface_material_override/0 = SubResource("Mat_ClockHand")
+
+[node name="SecondHand" type="MeshInstance3D" parent="OfficeDecor/WallClock"]
+transform = Transform3D(-0.707, 0, 0.707, 0, 1, 0, -0.707, 0, -0.707, 0.05, 0.029, -0.05)
+mesh = SubResource("Mesh_ClockSecondHand")
+surface_material_override/0 = SubResource("Mat_ClockSecondHand")

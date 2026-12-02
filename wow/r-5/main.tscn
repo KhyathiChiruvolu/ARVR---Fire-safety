@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://dxqnrgic1p716"]
+
+[ext_resource type="Script" uid="uid://b1vb260y5b7it" path="res://player.gd" id="1_player"]
+[ext_resource type="PackedScene" path="res://scenes/room_open_office.tscn" id="2_open_office"]
+[ext_resource type="PackedScene" path="res://scenes/room_conference.tscn" id="3_conference"]
+[ext_resource type="PackedScene" path="res://scenes/room_manager.tscn" id="4_manager"]
+[ext_resource type="PackedScene" path="res://scenes/room_entrance.tscn" id="5_entrance"]
+[ext_resource type="Script" uid="uid://b34tcgsyoxf0f" path="res://main.gd" id="6_maingd"]
+[ext_resource type="PackedScene" uid="uid://v7li8fv1y77t" path="res://xr_origin.tscn" id="7_xr_origin"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+sky_top_color = Color(0.55, 0.72, 0.9, 1)
+sky_horizon_color = Color(0.88, 0.92, 0.96, 1)
+ground_bottom_color = Color(0.32, 0.32, 0.34, 1)
+ground_horizon_color = Color(0.78, 0.82, 0.86, 1)
+
+[sub_resource type="Sky" id="Sky_sky"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_env"]
+background_mode = 2
+sky = SubResource("Sky_sky")
+ambient_light_source = 3
+ambient_light_color = Color(0.95, 0.96, 1, 1)
+ambient_light_energy = 0.55
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
+radius = 0.38
+height = 1.75
+
+[node name="Main" type="Node3D" unique_id=108519952]
+script = ExtResource("6_maingd")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=588763902]
+environment = SubResource("Environment_env")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1340115136]
+transform = Transform3D(0.866, -0.35, 0.354, 0, 0.71, 0.704, -0.5, -0.606, 0.613, 0, 8, 0)
+light_color = Color(1, 0.97, 0.88, 1)
+light_energy = 0.7
+shadow_enabled = true
+
+[node name="OpenOffice" parent="." unique_id=470922482 instance=ExtResource("2_open_office")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6)
+
+[node name="ConferenceRoom" parent="." unique_id=1633304701 instance=ExtResource("3_conference")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -7)
+
+[node name="ManagerOffice" parent="." unique_id=112755636 instance=ExtResource("4_manager")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -13)
+
+[node name="Entrance" parent="." unique_id=1580883491 instance=ExtResource("5_entrance")]
+
+[node name="XROrigin3D" parent="." unique_id=531783194 instance=ExtResource("7_xr_origin")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3)
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=1545981564]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 3)
+script = ExtResource("1_player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=131442671]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+shape = SubResource("CapsuleShape3D_player")
+
+[node name="Head" type="Node3D" parent="Player" unique_id=1351723689]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Player/Head" unique_id=1753483610]
+current = true

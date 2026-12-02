@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://b0xxxxxxxxxxx"]
+
+[ext_resource type="Script" path="res://office_room.gd" id="1_xxx"]
+[ext_resource type="PackedScene" uid="uid://caxxxxxxxxxxx" path="res://player.tscn" id="2_xxx"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_xxxx"]
+sky_top_color = Color(0.385, 0.454, 0.55, 1)
+sky_horizon_color = Color(0.646, 0.656, 0.67, 1)
+
+[sub_resource type="Sky" id="Sky_xxxx"]
+sky_material = SubResource("ProceduralSkyMaterial_xxxx")
+
+[sub_resource type="Environment" id="Environment_xxxx"]
+background_mode = 2
+sky = SubResource("Sky_xxxx")
+ambient_light_source = 3
+ambient_light_color = Color(0.5, 0.5, 0.5, 1)
+
+[node name="OfficeRoom" type="Node3D"]
+script = ExtResource("1_xxx")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_xxxx")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 5, 0)
+shadow_enabled = true
+
+[node name="Player" parent="." instance=ExtResource("2_xxx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)

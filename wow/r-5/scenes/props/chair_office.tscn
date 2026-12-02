@@ -1,0 +1,120 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_BlackMatte"]
+albedo_color = Color(0.10, 0.10, 0.12, 1)
+roughness = 0.75
+metallic = 0.05
+
+[sub_resource type="StandardMaterial3D" id="Mat_BlackPad"]
+albedo_color = Color(0.12, 0.12, 0.14, 1)
+roughness = 0.70
+
+[sub_resource type="StandardMaterial3D" id="Mat_BlackMetal"]
+albedo_color = Color(0.18, 0.18, 0.20, 1)
+roughness = 0.20
+metallic = 0.85
+
+[sub_resource type="BoxShape3D" id="Shape_ChairBound"]
+size = Vector3(0.52, 0.80, 0.50)
+
+[sub_resource type="BoxMesh" id="Mesh_SeatBase"]
+size = Vector3(0.50, 0.06, 0.46)
+
+[sub_resource type="BoxMesh" id="Mesh_SeatCushion"]
+size = Vector3(0.46, 0.035, 0.42)
+
+[sub_resource type="BoxMesh" id="Mesh_BackFrame"]
+size = Vector3(0.48, 0.52, 0.05)
+
+[sub_resource type="BoxMesh" id="Mesh_BackCushion"]
+size = Vector3(0.42, 0.44, 0.025)
+
+[sub_resource type="BoxMesh" id="Mesh_ArmSupport"]
+size = Vector3(0.04, 0.14, 0.04)
+
+[sub_resource type="BoxMesh" id="Mesh_ArmPad"]
+size = Vector3(0.05, 0.018, 0.20)
+
+[sub_resource type="CylinderMesh" id="Mesh_Leg"]
+top_radius = 0.016
+bottom_radius = 0.016
+height = 0.44
+
+[sub_resource type="BoxMesh" id="Mesh_LegCross"]
+size = Vector3(0.44, 0.025, 0.025)
+
+[node name="ChairOffice" type="StaticBody3D"]
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.40, 0)
+shape = SubResource("Shape_ChairBound")
+
+[node name="SeatBase" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0)
+mesh = SubResource("Mesh_SeatBase")
+surface_material_override/0 = SubResource("Mat_BlackMatte")
+
+[node name="SeatCushion" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.488, 0.01)
+mesh = SubResource("Mesh_SeatCushion")
+surface_material_override/0 = SubResource("Mat_BlackPad")
+
+[node name="Backrest" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.978, 0.208, 0, -0.208, 0.978, 0, 0.73, -0.22)
+mesh = SubResource("Mesh_BackFrame")
+surface_material_override/0 = SubResource("Mat_BlackMatte")
+
+[node name="BackCushion" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.978, 0.208, 0, -0.208, 0.978, 0, 0.73, -0.21)
+mesh = SubResource("Mesh_BackCushion")
+surface_material_override/0 = SubResource("Mat_BlackPad")
+
+[node name="ArmSupport_L" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22, 0.48, 0)
+mesh = SubResource("Mesh_ArmSupport")
+surface_material_override/0 = SubResource("Mat_BlackMatte")
+
+[node name="ArmSupport_R" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, 0.48, 0)
+mesh = SubResource("Mesh_ArmSupport")
+surface_material_override/0 = SubResource("Mat_BlackMatte")
+
+[node name="ArmPad_L" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22, 0.56, 0)
+mesh = SubResource("Mesh_ArmPad")
+surface_material_override/0 = SubResource("Mat_BlackPad")
+
+[node name="ArmPad_R" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, 0.56, 0)
+mesh = SubResource("Mesh_ArmPad")
+surface_material_override/0 = SubResource("Mat_BlackPad")
+
+[node name="Leg_FL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.20, 0.22, 0.18)
+mesh = SubResource("Mesh_Leg")
+surface_material_override/0 = SubResource("Mat_BlackMetal")
+
+[node name="Leg_FR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.20, 0.22, 0.18)
+mesh = SubResource("Mesh_Leg")
+surface_material_override/0 = SubResource("Mat_BlackMetal")
+
+[node name="Leg_BL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.20, 0.22, -0.16)
+mesh = SubResource("Mesh_Leg")
+surface_material_override/0 = SubResource("Mat_BlackMetal")
+
+[node name="Leg_BR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.20, 0.22, -0.16)
+mesh = SubResource("Mesh_Leg")
+surface_material_override/0 = SubResource("Mat_BlackMetal")
+
+[node name="CrossFront" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0.18)
+mesh = SubResource("Mesh_LegCross")
+surface_material_override/0 = SubResource("Mat_BlackMetal")
+
+[node name="CrossBack" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, -0.16)
+mesh = SubResource("Mesh_LegCross")
+surface_material_override/0 = SubResource("Mat_BlackMetal")

@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://v7li8fv1y77t"]
+
+[ext_resource type="PackedScene" uid="uid://bq86r4yll8po" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/left_fullglove_low.tscn" id="1_jw5w6"]
+[ext_resource type="PackedScene" uid="uid://xqimcf20s2jp" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/right_fullglove_low.tscn" id="2_rturn"]
+[ext_resource type="Script" path="res://xr_player.gd" id="8_xrplayer"]
+[ext_resource type="PackedScene" uid="uid://cqhw276realc" path="res://addons/godot-xr-tools/functions/function_pointer.tscn" id="9_pointer"]
+[ext_resource type="PackedScene" uid="uid://bl2nuu3qhlb5k" path="res://addons/godot-xr-tools/functions/movement_direct.tscn" id="3_yyaeh"]
+[ext_resource type="PackedScene" uid="uid://b6bk2pj8vbj28" path="res://addons/godot-xr-tools/functions/movement_turn.tscn" id="6_g3ggb"]
+[ext_resource type="PackedScene" uid="uid://diyu06cw06syv" path="res://addons/godot-xr-tools/player/player_body.tscn" id="7_owk0p"]
+
+[node name="XROrigin3D" type="XROrigin3D" unique_id=950633539]
+script = ExtResource("8_xrplayer")
+
+[node name="XRCamera3D" type="XRCamera3D" parent="." unique_id=617071113]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="LeftHand" type="XRController3D" parent="." unique_id=1020410853]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 1.2, -0.3)
+tracker = &"left_hand"
+
+[node name="LeftHand" parent="LeftHand" unique_id=1386180596 instance=ExtResource("1_jw5w6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03845223, 0.005076144, 0.006042719)
+
+[node name="MovementDirect" parent="LeftHand" unique_id=844607815 instance=ExtResource("3_yyaeh")]
+strafe = true
+
+[node name="RightHand" type="XRController3D" parent="." unique_id=895122942]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 1.2, -0.3)
+tracker = &"right_hand"
+
+[node name="RightHand" parent="RightHand" unique_id=1481095686 instance=ExtResource("2_rturn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.042364508, 0.0008957945, -0.0092892945)
+
+[node name="MovementTurn" parent="RightHand" unique_id=446147613 instance=ExtResource("6_g3ggb")]
+turn_mode = 1
+step_turn_angle = 45.0
+
+[node name="FunctionPointer" parent="RightHand" unique_id=1054768816 instance=ExtResource("9_pointer")]
+
+[node name="PlayerBody" parent="." unique_id=1232565265 instance=ExtResource("7_owk0p")]

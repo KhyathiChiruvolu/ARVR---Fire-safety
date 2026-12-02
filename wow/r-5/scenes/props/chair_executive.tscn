@@ -1,0 +1,182 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_ExecLeather"]
+albedo_color = Color(0.08, 0.08, 0.10, 1)
+roughness = 0.35
+metallic = 0.05
+
+[sub_resource type="StandardMaterial3D" id="Mat_ExecLeatherPillow"]
+albedo_color = Color(0.12, 0.12, 0.15, 1)
+roughness = 0.40
+
+[sub_resource type="StandardMaterial3D" id="Mat_Chrome"]
+albedo_color = Color(0.88, 0.88, 0.92, 1)
+roughness = 0.10
+metallic = 0.95
+
+[sub_resource type="StandardMaterial3D" id="Mat_WheelBlack"]
+albedo_color = Color(0.05, 0.05, 0.06, 1)
+roughness = 0.80
+
+[sub_resource type="BoxShape3D" id="Shape_ExecChairBound"]
+size = Vector3(0.60, 1.15, 0.60)
+
+[sub_resource type="BoxMesh" id="Mesh_ExecSeatBase"]
+size = Vector3(0.54, 0.07, 0.50)
+
+[sub_resource type="BoxMesh" id="Mesh_ExecSeatCushion"]
+size = Vector3(0.50, 0.05, 0.46)
+
+[sub_resource type="BoxMesh" id="Mesh_ExecBackFrame"]
+size = Vector3(0.52, 0.72, 0.06)
+
+[sub_resource type="BoxMesh" id="Mesh_ExecBackCushion"]
+size = Vector3(0.46, 0.66, 0.04)
+
+[sub_resource type="BoxMesh" id="Mesh_Headrest"]
+size = Vector3(0.36, 0.16, 0.06)
+
+[sub_resource type="BoxMesh" id="Mesh_LumbarPad"]
+size = Vector3(0.42, 0.14, 0.03)
+
+[sub_resource type="CylinderMesh" id="Mesh_ArmBar"]
+top_radius = 0.015
+bottom_radius = 0.015
+height = 0.22
+
+[sub_resource type="BoxMesh" id="Mesh_ExecArmPad"]
+size = Vector3(0.07, 0.025, 0.28)
+
+[sub_resource type="CylinderMesh" id="Mesh_Column"]
+top_radius = 0.025
+bottom_radius = 0.035
+height = 0.28
+
+[sub_resource type="CylinderMesh" id="Mesh_BaseHub"]
+top_radius = 0.06
+bottom_radius = 0.07
+height = 0.05
+
+[sub_resource type="BoxMesh" id="Mesh_BaseSpoke"]
+size = Vector3(0.03, 0.025, 0.28)
+
+[sub_resource type="CylinderMesh" id="Mesh_CasterWheel"]
+top_radius = 0.025
+bottom_radius = 0.025
+height = 0.02
+
+[node name="ChairExecutive" type="StaticBody3D"]
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
+shape = SubResource("Shape_ExecChairBound")
+
+[node name="SeatBase" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0)
+mesh = SubResource("Mesh_ExecSeatBase")
+surface_material_override/0 = SubResource("Mat_ExecLeather")
+
+[node name="SeatCushion" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.495, 0.01)
+mesh = SubResource("Mesh_ExecSeatCushion")
+surface_material_override/0 = SubResource("Mat_ExecLeatherPillow")
+
+[node name="BackFrame" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.985, 0.174, 0, -0.174, 0.985, 0, 0.84, -0.22)
+mesh = SubResource("Mesh_ExecBackFrame")
+surface_material_override/0 = SubResource("Mat_ExecLeather")
+
+[node name="BackCushion" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.985, 0.174, 0, -0.174, 0.985, 0, 0.84, -0.20)
+mesh = SubResource("Mesh_ExecBackCushion")
+surface_material_override/0 = SubResource("Mat_ExecLeatherPillow")
+
+[node name="Headrest" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.985, 0.174, 0, -0.174, 0.985, 0, 1.18, -0.26)
+mesh = SubResource("Mesh_Headrest")
+surface_material_override/0 = SubResource("Mat_ExecLeatherPillow")
+
+[node name="LumbarSupport" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.985, 0.174, 0, -0.174, 0.985, 0, 0.65, -0.19)
+mesh = SubResource("Mesh_LumbarPad")
+surface_material_override/0 = SubResource("Mat_ExecLeather")
+
+[node name="ArmBar_L" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.866, -0.5, 0, 0.5, 0.866, -0.26, 0.54, -0.05)
+mesh = SubResource("Mesh_ArmBar")
+surface_material_override/0 = SubResource("Mat_Chrome")
+
+[node name="ArmBar_R" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.866, -0.5, 0, 0.5, 0.866, 0.26, 0.54, -0.05)
+mesh = SubResource("Mesh_ArmBar")
+surface_material_override/0 = SubResource("Mat_Chrome")
+
+[node name="ArmPad_L" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26, 0.62, 0)
+mesh = SubResource("Mesh_ExecArmPad")
+surface_material_override/0 = SubResource("Mat_ExecLeather")
+
+[node name="ArmPad_R" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.26, 0.62, 0)
+mesh = SubResource("Mesh_ExecArmPad")
+surface_material_override/0 = SubResource("Mat_ExecLeather")
+
+[node name="Column" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, 0)
+mesh = SubResource("Mesh_Column")
+surface_material_override/0 = SubResource("Mat_Chrome")
+
+[node name="BaseHub" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+mesh = SubResource("Mesh_BaseHub")
+surface_material_override/0 = SubResource("Mat_Chrome")
+
+[node name="Spoke1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0.14)
+mesh = SubResource("Mesh_BaseSpoke")
+surface_material_override/0 = SubResource("Mat_Chrome")
+
+[node name="Spoke2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.309, 0, 0.951, 0, 1, 0, -0.951, 0, 0.309, 0.13, 0.07, 0.04)
+mesh = SubResource("Mesh_BaseSpoke")
+surface_material_override/0 = SubResource("Mat_Chrome")
+
+[node name="Spoke3" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.809, 0, 0.588, 0, 1, 0, -0.588, 0, -0.809, 0.08, 0.07, -0.11)
+mesh = SubResource("Mesh_BaseSpoke")
+surface_material_override/0 = SubResource("Mat_Chrome")
+
+[node name="Spoke4" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.809, 0, -0.588, 0, 1, 0, 0.588, 0, -0.809, -0.08, 0.07, -0.11)
+mesh = SubResource("Mesh_BaseSpoke")
+surface_material_override/0 = SubResource("Mat_Chrome")
+
+[node name="Spoke5" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.309, 0, -0.951, 0, 1, 0, 0.951, 0, 0.309, -0.13, 0.07, 0.04)
+mesh = SubResource("Mesh_BaseSpoke")
+surface_material_override/0 = SubResource("Mat_Chrome")
+
+[node name="Wheel1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0.03, 0.27)
+mesh = SubResource("Mesh_CasterWheel")
+surface_material_override/0 = SubResource("Mat_WheelBlack")
+
+[node name="Wheel2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.951, 0, -0.309, 0, 1, 0, 0.309, 0, 0.951, 0.25, 0.03, 0.08)
+mesh = SubResource("Mesh_CasterWheel")
+surface_material_override/0 = SubResource("Mat_WheelBlack")
+
+[node name="Wheel3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.588, 0, 0.809, 0, 1, 0, -0.809, 0, 0.588, 0.16, 0.03, -0.22)
+mesh = SubResource("Mesh_CasterWheel")
+surface_material_override/0 = SubResource("Mat_WheelBlack")
+
+[node name="Wheel4" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.588, 0, 0.809, 0, 1, 0, -0.809, 0, -0.588, -0.16, 0.03, -0.22)
+mesh = SubResource("Mesh_CasterWheel")
+surface_material_override/0 = SubResource("Mat_WheelBlack")
+
+[node name="Wheel5" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.951, 0, -0.309, 0, 1, 0, 0.309, 0, -0.951, -0.25, 0.03, 0.08)
+mesh = SubResource("Mesh_CasterWheel")
+surface_material_override/0 = SubResource("Mat_WheelBlack")

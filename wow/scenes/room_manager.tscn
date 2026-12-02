@@ -1,0 +1,904 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/props/chair_office.tscn" id="1_chair"]
+[ext_resource type="PackedScene" uid="uid://bypoi3yrbqo45" path="res://models/House plant by Poly by Google - 3qh9saogdJd.glb" id="2_plant"]
+[ext_resource type="PackedScene" path="res://scenes/props/chair_executive.tscn" id="3_exec_chair"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_WoodFloor"]
+albedo_color = Color(0.90, 0.86, 0.78, 1)
+roughness = 0.60
+metallic = 0.04
+
+[sub_resource type="StandardMaterial3D" id="Mat_WallBeige"]
+albedo_color = Color(0.92, 0.89, 0.84, 1)
+roughness = 0.90
+
+[sub_resource type="StandardMaterial3D" id="Mat_CeilWhite"]
+albedo_color = Color(0.98, 0.98, 0.99, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_CeilRecessed"]
+albedo_color = Color(0.94, 0.94, 0.95, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_CoveLED"]
+albedo_color = Color(1.0, 0.92, 0.72, 1)
+roughness = 0.9
+emission_enabled = true
+emission = Color(1.0, 0.88, 0.6, 1)
+emission_energy_multiplier = 1.5
+
+[sub_resource type="StandardMaterial3D" id="Mat_Walnut"]
+albedo_color = Color(0.96, 0.96, 0.98, 1)
+roughness = 0.35
+metallic = 0.05
+
+[sub_resource type="StandardMaterial3D" id="Mat_WalnutLight"]
+albedo_color = Color(0.98, 0.98, 0.99, 1)
+roughness = 0.38
+
+[sub_resource type="StandardMaterial3D" id="Mat_WalnutDark"]
+albedo_color = Color(0.92, 0.92, 0.95, 1)
+roughness = 0.40
+
+[sub_resource type="StandardMaterial3D" id="Mat_Glass"]
+albedo_color = Color(0.85, 0.92, 0.98, 0.08)
+roughness = 0.02
+metallic = 0.1
+transparency = 1
+
+[sub_resource type="StandardMaterial3D" id="Mat_FrameAlum"]
+albedo_color = Color(0.72, 0.72, 0.75, 1)
+roughness = 0.12
+metallic = 0.90
+
+[sub_resource type="StandardMaterial3D" id="Mat_FrameDark"]
+albedo_color = Color(0.10, 0.10, 0.12, 1)
+roughness = 0.18
+metallic = 0.88
+
+[sub_resource type="StandardMaterial3D" id="Mat_Screen"]
+albedo_color = Color(0.03, 0.06, 0.10, 1)
+roughness = 0.03
+emission_enabled = true
+emission = Color(0.12, 0.35, 0.85, 1)
+emission_energy_multiplier = 0.6
+
+[sub_resource type="StandardMaterial3D" id="Mat_MonitorDark"]
+albedo_color = Color(0.10, 0.10, 0.12, 1)
+roughness = 0.45
+metallic = 0.3
+
+[sub_resource type="StandardMaterial3D" id="Mat_Art1"]
+albedo_color = Color(0.25, 0.42, 0.55, 1)
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="Mat_ArtFrame"]
+albedo_color = Color(0.12, 0.12, 0.14, 1)
+roughness = 0.3
+metallic = 0.5
+
+[sub_resource type="StandardMaterial3D" id="Mat_BookRed"]
+albedo_color = Color(0.65, 0.15, 0.12, 1)
+roughness = 0.82
+
+[sub_resource type="StandardMaterial3D" id="Mat_BookBlue"]
+albedo_color = Color(0.14, 0.30, 0.58, 1)
+roughness = 0.82
+
+[sub_resource type="StandardMaterial3D" id="Mat_BookGreen"]
+albedo_color = Color(0.18, 0.48, 0.25, 1)
+roughness = 0.82
+
+[sub_resource type="StandardMaterial3D" id="Mat_BookBrown"]
+albedo_color = Color(0.48, 0.32, 0.16, 1)
+roughness = 0.82
+
+[sub_resource type="BoxShape3D" id="Shape_Floor"]
+size = Vector3(6, 0.2, 6)
+
+[sub_resource type="BoxShape3D" id="Shape_WallH"]
+size = Vector3(6, 3, 0.2)
+
+[sub_resource type="BoxShape3D" id="Shape_WallV"]
+size = Vector3(0.2, 3, 6)
+
+[sub_resource type="BoxShape3D" id="Shape_GlassW"]
+size = Vector3(0.1, 3, 2)
+
+[sub_resource type="BoxShape3D" id="Shape_GlassN"]
+size = Vector3(6, 3, 0.1)
+
+[sub_resource type="BoxShape3D" id="Shape_Desk"]
+size = Vector3(0.9, 0.74, 1.8)
+
+[sub_resource type="BoxShape3D" id="Shape_Return"]
+size = Vector3(1.2, 0.74, 0.65)
+
+[sub_resource type="BoxShape3D" id="Shape_Shelf"]
+size = Vector3(0.45, 2.7, 5.0)
+
+[sub_resource type="BoxMesh" id="Mesh_Floor"]
+size = Vector3(6, 0.2, 6)
+
+[sub_resource type="BoxMesh" id="Mesh_WallH"]
+size = Vector3(6, 3, 0.2)
+
+[sub_resource type="BoxMesh" id="Mesh_WallV"]
+size = Vector3(0.2, 3, 6)
+
+[sub_resource type="BoxMesh" id="Mesh_GlassW"]
+size = Vector3(0.08, 3, 2)
+
+[sub_resource type="BoxMesh" id="Mesh_GlassN"]
+size = Vector3(6, 3, 0.08)
+
+[sub_resource type="BoxMesh" id="Mesh_FrameV"]
+size = Vector3(0.06, 3.1, 0.06)
+
+[sub_resource type="BoxMesh" id="Mesh_MullV"]
+size = Vector3(0.05, 3, 0.05)
+
+[sub_resource type="BoxMesh" id="Mesh_MullH"]
+size = Vector3(6, 0.05, 0.05)
+
+[sub_resource type="BoxMesh" id="Mesh_DoorFrameH"]
+size = Vector3(0.06, 0.08, 2.1)
+
+[sub_resource type="BoxMesh" id="Mesh_DeskMain"]
+size = Vector3(0.9, 0.04, 1.8)
+
+[sub_resource type="BoxMesh" id="Mesh_DeskReturn"]
+size = Vector3(1.2, 0.04, 0.65)
+
+[sub_resource type="BoxMesh" id="Mesh_DeskPedL"]
+size = Vector3(0.85, 0.72, 0.04)
+
+[sub_resource type="BoxMesh" id="Mesh_DeskPedR"]
+size = Vector3(0.04, 0.72, 1.75)
+
+[sub_resource type="BoxMesh" id="Mesh_DeskPanel"]
+size = Vector3(0.04, 0.55, 1.75)
+
+[sub_resource type="BoxMesh" id="Mesh_Drawer"]
+size = Vector3(0.38, 0.52, 0.42)
+
+[sub_resource type="BoxMesh" id="Mesh_MonFrame"]
+size = Vector3(0.03, 0.34, 0.56)
+
+[sub_resource type="BoxMesh" id="Mesh_MonScreen"]
+size = Vector3(0.01, 0.30, 0.52)
+
+[sub_resource type="CylinderMesh" id="Mesh_MonNeck"]
+top_radius = 0.018
+bottom_radius = 0.024
+height = 0.12
+
+[sub_resource type="BoxMesh" id="Mesh_MonBase"]
+size = Vector3(0.14, 0.015, 0.20)
+
+[sub_resource type="BoxMesh" id="Mesh_ShelfBack"]
+size = Vector3(0.04, 2.7, 5.0)
+
+[sub_resource type="BoxMesh" id="Mesh_ShelfSide"]
+size = Vector3(0.42, 2.7, 0.03)
+
+[sub_resource type="BoxMesh" id="Mesh_ShelfDivider"]
+size = Vector3(0.42, 2.7, 0.03)
+
+[sub_resource type="BoxMesh" id="Mesh_ShelfBoard"]
+size = Vector3(0.40, 0.022, 1.6)
+
+[sub_resource type="BoxMesh" id="Mesh_ShelfCabFront"]
+size = Vector3(0.02, 0.72, 1.55)
+
+[sub_resource type="BoxMesh" id="Mesh_CeilOuter"]
+size = Vector3(6, 0.06, 6)
+
+[sub_resource type="BoxMesh" id="Mesh_CeilInner"]
+size = Vector3(4.6, 0.04, 4.6)
+
+[sub_resource type="BoxMesh" id="Mesh_CoveNS"]
+size = Vector3(4.7, 0.04, 0.10)
+
+[sub_resource type="BoxMesh" id="Mesh_CoveEW"]
+size = Vector3(0.10, 0.04, 4.7)
+
+[sub_resource type="BoxMesh" id="Mesh_ArtOuter"]
+size = Vector3(1.2, 0.8, 0.04)
+
+[sub_resource type="BoxMesh" id="Mesh_ArtInner"]
+size = Vector3(1.1, 0.7, 0.02)
+
+[sub_resource type="BoxMesh" id="Mesh_BookTall"]
+size = Vector3(0.04, 0.26, 0.18)
+
+[sub_resource type="BoxMesh" id="Mesh_BookMid"]
+size = Vector3(0.04, 0.20, 0.18)
+
+[sub_resource type="BoxMesh" id="Mesh_BookShort"]
+size = Vector3(0.04, 0.16, 0.18)
+
+[sub_resource type="BoxMesh" id="Mesh_FileFolder"]
+size = Vector3(0.30, 0.02, 0.22)
+
+[sub_resource type="StandardMaterial3D" id="Mat_FileYellow"]
+albedo_color = Color(0.90, 0.78, 0.28, 1)
+roughness = 0.75
+
+[sub_resource type="StandardMaterial3D" id="Mat_FileBlue"]
+albedo_color = Color(0.22, 0.42, 0.72, 1)
+roughness = 0.75
+
+[sub_resource type="CylinderMesh" id="Mesh_AwardBase"]
+top_radius = 0.035
+bottom_radius = 0.045
+height = 0.08
+
+[sub_resource type="SphereMesh" id="Mesh_AwardStar"]
+radius = 0.03
+height = 0.06
+
+[sub_resource type="StandardMaterial3D" id="Mat_AwardGold"]
+albedo_color = Color(0.85, 0.72, 0.20, 1)
+roughness = 0.15
+metallic = 0.85
+
+[sub_resource type="BoxMesh" id="Mesh_PhotoFrame"]
+size = Vector3(0.02, 0.12, 0.10)
+
+[sub_resource type="BoxMesh" id="Mesh_PhotoInset"]
+size = Vector3(0.01, 0.09, 0.07)
+
+[sub_resource type="StandardMaterial3D" id="Mat_PhotoFrame"]
+albedo_color = Color(0.12, 0.12, 0.14, 1)
+roughness = 0.3
+metallic = 0.5
+
+[sub_resource type="StandardMaterial3D" id="Mat_PhotoImage"]
+albedo_color = Color(0.55, 0.65, 0.75, 1)
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="Mesh_DecoBox"]
+size = Vector3(0.10, 0.06, 0.08)
+
+[sub_resource type="StandardMaterial3D" id="Mat_DecoBox"]
+albedo_color = Color(0.18, 0.22, 0.30, 1)
+roughness = 0.20
+metallic = 0.4
+
+[sub_resource type="StandardMaterial3D" id="Mat_ClockBody"]
+albedo_color = Color(0.08, 0.08, 0.10, 1)
+roughness = 0.25
+metallic = 0.6
+
+[sub_resource type="StandardMaterial3D" id="Mat_ClockFace"]
+albedo_color = Color(0.97, 0.97, 0.98, 1)
+roughness = 0.3
+
+[sub_resource type="CylinderMesh" id="Mesh_ClockBody"]
+top_radius = 0.2
+bottom_radius = 0.2
+height = 0.04
+
+[sub_resource type="CylinderMesh" id="Mesh_ClockFace"]
+top_radius = 0.18
+bottom_radius = 0.18
+height = 0.01
+
+[sub_resource type="BoxMesh" id="Mesh_HourHand"]
+size = Vector3(0.015, 0.10, 0.006)
+
+[sub_resource type="BoxMesh" id="Mesh_MinuteHand"]
+size = Vector3(0.01, 0.14, 0.006)
+
+[sub_resource type="CylinderMesh" id="Mesh_PenHolder"]
+top_radius = 0.035
+bottom_radius = 0.03
+height = 0.10
+
+[sub_resource type="StandardMaterial3D" id="Mat_PenHolder"]
+albedo_color = Color(0.10, 0.10, 0.12, 1)
+roughness = 0.25
+metallic = 0.6
+
+[sub_resource type="CylinderMesh" id="Mesh_DeskVase"]
+top_radius = 0.04
+bottom_radius = 0.03
+height = 0.10
+
+[sub_resource type="StandardMaterial3D" id="Mat_DeskVase"]
+albedo_color = Color(0.15, 0.30, 0.22, 1)
+roughness = 0.15
+metallic = 0.3
+
+[sub_resource type="StandardMaterial3D" id="Mat_Dustbin"]
+albedo_color = Color(0.18, 0.18, 0.20, 1)
+roughness = 0.70
+metallic = 0.15
+
+[sub_resource type="CylinderMesh" id="Mesh_Dustbin"]
+top_radius = 0.18
+bottom_radius = 0.15
+height = 0.55
+
+[sub_resource type="BoxShape3D" id="Shape_Dustbin"]
+size = Vector3(0.36, 0.55, 0.36)
+
+[sub_resource type="StandardMaterial3D" id="Mat_DustbinRim"]
+albedo_color = Color(0.22, 0.22, 0.24, 1)
+roughness = 0.40
+metallic = 0.30
+
+[sub_resource type="CylinderMesh" id="Mesh_DustbinRim"]
+top_radius = 0.19
+bottom_radius = 0.18
+height = 0.03
+
+[node name="ManagerOffice" type="Node3D"]
+
+[node name="Structure" type="Node3D" parent="."]
+
+[node name="Floor" type="StaticBody3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.1, 3)
+
+[node name="Col" type="CollisionShape3D" parent="Structure/Floor"]
+shape = SubResource("Shape_Floor")
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/Floor"]
+mesh = SubResource("Mesh_Floor")
+surface_material_override/0 = SubResource("Mat_WoodFloor")
+
+[node name="CeilOuter" type="StaticBody3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3.07, 3)
+
+[node name="Col" type="CollisionShape3D" parent="Structure/CeilOuter"]
+shape = SubResource("Shape_Floor")
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/CeilOuter"]
+mesh = SubResource("Mesh_CeilOuter")
+surface_material_override/0 = SubResource("Mat_CeilWhite")
+
+[node name="CeilInner" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 2.98, 3)
+mesh = SubResource("Mesh_CeilInner")
+surface_material_override/0 = SubResource("Mat_CeilRecessed")
+
+[node name="CoveN" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3.02, 0.65)
+mesh = SubResource("Mesh_CoveNS")
+surface_material_override/0 = SubResource("Mat_CoveLED")
+
+[node name="CoveS" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3.02, 5.35)
+mesh = SubResource("Mesh_CoveNS")
+surface_material_override/0 = SubResource("Mat_CoveLED")
+
+[node name="CoveE" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.35, 3.02, 3)
+mesh = SubResource("Mesh_CoveEW")
+surface_material_override/0 = SubResource("Mat_CoveLED")
+
+[node name="CoveW" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 3.02, 3)
+mesh = SubResource("Mesh_CoveEW")
+surface_material_override/0 = SubResource("Mat_CoveLED")
+
+[node name="WinWallN" type="StaticBody3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.5, -0.05)
+
+[node name="Col" type="CollisionShape3D" parent="Structure/WinWallN"]
+shape = SubResource("Shape_GlassN")
+
+[node name="Glass" type="MeshInstance3D" parent="Structure/WinWallN"]
+mesh = SubResource("Mesh_GlassN")
+surface_material_override/0 = SubResource("Mat_Glass")
+
+[node name="MullNV1" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -0.05)
+mesh = SubResource("Mesh_MullV")
+surface_material_override/0 = SubResource("Mat_FrameDark")
+
+[node name="MullNV2" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.5, -0.05)
+mesh = SubResource("Mesh_MullV")
+surface_material_override/0 = SubResource("Mat_FrameDark")
+
+[node name="MullNV3" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.5, -0.05)
+mesh = SubResource("Mesh_MullV")
+surface_material_override/0 = SubResource("Mat_FrameDark")
+
+[node name="MullNV4" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.5, -0.05)
+mesh = SubResource("Mesh_MullV")
+surface_material_override/0 = SubResource("Mat_FrameDark")
+
+[node name="MullNH" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.5, -0.05)
+mesh = SubResource("Mesh_MullH")
+surface_material_override/0 = SubResource("Mat_FrameDark")
+
+[node name="WallSouth" type="StaticBody3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.5, 6.1)
+
+[node name="Col" type="CollisionShape3D" parent="Structure/WallSouth"]
+shape = SubResource("Shape_WallH")
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/WallSouth"]
+mesh = SubResource("Mesh_WallH")
+surface_material_override/0 = SubResource("Mat_WallBeige")
+
+[node name="GlassW1" type="StaticBody3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04, 1.5, 1.0)
+
+[node name="Col" type="CollisionShape3D" parent="Structure/GlassW1"]
+shape = SubResource("Shape_GlassW")
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/GlassW1"]
+mesh = SubResource("Mesh_GlassW")
+surface_material_override/0 = SubResource("Mat_Glass")
+
+[node name="GlassW2" type="StaticBody3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04, 1.5, 5.0)
+
+[node name="Col" type="CollisionShape3D" parent="Structure/GlassW2"]
+shape = SubResource("Shape_GlassW")
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/GlassW2"]
+mesh = SubResource("Mesh_GlassW")
+surface_material_override/0 = SubResource("Mat_Glass")
+
+[node name="FrameWV1" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+mesh = SubResource("Mesh_FrameV")
+surface_material_override/0 = SubResource("Mat_FrameAlum")
+
+[node name="FrameWV2" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 2.0)
+mesh = SubResource("Mesh_FrameV")
+surface_material_override/0 = SubResource("Mat_FrameAlum")
+
+[node name="FrameWV3" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 4.0)
+mesh = SubResource("Mesh_FrameV")
+surface_material_override/0 = SubResource("Mat_FrameAlum")
+
+[node name="FrameWV4" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 6.0)
+mesh = SubResource("Mesh_FrameV")
+surface_material_override/0 = SubResource("Mat_FrameAlum")
+
+[node name="WallEast" type="StaticBody3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.1, 1.5, 3.0)
+
+[node name="Col" type="CollisionShape3D" parent="Structure/WallEast"]
+shape = SubResource("Shape_WallV")
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/WallEast"]
+mesh = SubResource("Mesh_WallV")
+surface_material_override/0 = SubResource("Mat_WallBeige")
+
+[node name="DoorWTop" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.96, 3.0)
+mesh = SubResource("Mesh_DoorFrameH")
+surface_material_override/0 = SubResource("Mat_FrameAlum")
+
+[node name="Furniture" type="Node3D" parent="."]
+
+[node name="DeskMain" type="StaticBody3D" parent="Furniture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9, 0.37, 2.5)
+
+[node name="Col" type="CollisionShape3D" parent="Furniture/DeskMain"]
+shape = SubResource("Shape_Desk")
+
+[node name="Top" type="MeshInstance3D" parent="Furniture/DeskMain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+mesh = SubResource("Mesh_DeskMain")
+surface_material_override/0 = SubResource("Mat_Walnut")
+
+[node name="PanelL" type="MeshInstance3D" parent="Furniture/DeskMain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.43, 0, 0)
+mesh = SubResource("Mesh_DeskPedR")
+surface_material_override/0 = SubResource("Mat_Walnut")
+
+[node name="PanelR" type="MeshInstance3D" parent="Furniture/DeskMain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.43, 0, 0)
+mesh = SubResource("Mesh_DeskPedR")
+surface_material_override/0 = SubResource("Mat_Walnut")
+
+[node name="FrontPanel" type="MeshInstance3D" parent="Furniture/DeskMain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22, -0.08, 0)
+mesh = SubResource("Mesh_DeskPanel")
+surface_material_override/0 = SubResource("Mat_WalnutDark")
+
+[node name="DeskReturn" type="StaticBody3D" parent="Furniture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0.37, 1.28)
+
+[node name="Col" type="CollisionShape3D" parent="Furniture/DeskReturn"]
+shape = SubResource("Shape_Return")
+
+[node name="Top" type="MeshInstance3D" parent="Furniture/DeskReturn"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+mesh = SubResource("Mesh_DeskReturn")
+surface_material_override/0 = SubResource("Mat_Walnut")
+
+[node name="Drawer" type="MeshInstance3D" parent="Furniture/DeskReturn"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 0.0, 0)
+mesh = SubResource("Mesh_Drawer")
+surface_material_override/0 = SubResource("Mat_WalnutLight")
+
+[node name="Monitor" type="MeshInstance3D" parent="Furniture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.90, 0.91, 2.50)
+mesh = SubResource("Mesh_MonFrame")
+surface_material_override/0 = SubResource("Mat_MonitorDark")
+
+[node name="MonScreen" type="MeshInstance3D" parent="Furniture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.89, 0.91, 2.50)
+mesh = SubResource("Mesh_MonScreen")
+surface_material_override/0 = SubResource("Mat_Screen")
+
+[node name="MonNeck" type="MeshInstance3D" parent="Furniture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.90, 0.80, 2.50)
+mesh = SubResource("Mesh_MonNeck")
+surface_material_override/0 = SubResource("Mat_MonitorDark")
+
+[node name="MonBase" type="MeshInstance3D" parent="Furniture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.90, 0.747, 2.50)
+mesh = SubResource("Mesh_MonBase")
+surface_material_override/0 = SubResource("Mat_MonitorDark")
+
+[node name="Bookshelf" type="Node3D" parent="."]
+
+[node name="BackPanel" type="StaticBody3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.96, 1.35, 3)
+
+[node name="Col" type="CollisionShape3D" parent="Bookshelf/BackPanel"]
+shape = SubResource("Shape_Shelf")
+
+[node name="Mesh" type="MeshInstance3D" parent="Bookshelf/BackPanel"]
+mesh = SubResource("Mesh_ShelfBack")
+surface_material_override/0 = SubResource("Mat_Walnut")
+
+[node name="SideN" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.75, 1.35, 0.5)
+mesh = SubResource("Mesh_ShelfSide")
+surface_material_override/0 = SubResource("Mat_Walnut")
+
+[node name="SideS" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.75, 1.35, 5.5)
+mesh = SubResource("Mesh_ShelfSide")
+surface_material_override/0 = SubResource("Mat_Walnut")
+
+[node name="Div1" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.75, 1.35, 2.15)
+mesh = SubResource("Mesh_ShelfDivider")
+surface_material_override/0 = SubResource("Mat_Walnut")
+
+[node name="Div2" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.75, 1.35, 3.85)
+mesh = SubResource("Mesh_ShelfDivider")
+surface_material_override/0 = SubResource("Mat_Walnut")
+
+[node name="Shelf_A1" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.75, 0.72, 1.3)
+mesh = SubResource("Mesh_ShelfBoard")
+surface_material_override/0 = SubResource("Mat_WalnutLight")
+
+[node name="Shelf_A2" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.75, 1.4, 1.3)
+mesh = SubResource("Mesh_ShelfBoard")
+surface_material_override/0 = SubResource("Mat_WalnutLight")
+
+[node name="Shelf_A3" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.75, 2.08, 1.3)
+mesh = SubResource("Mesh_ShelfBoard")
+surface_material_override/0 = SubResource("Mat_WalnutLight")
+
+[node name="Shelf_B1" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.75, 0.72, 3.0)
+mesh = SubResource("Mesh_ShelfBoard")
+surface_material_override/0 = SubResource("Mat_WalnutLight")
+
+[node name="Shelf_B2" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.75, 1.4, 3.0)
+mesh = SubResource("Mesh_ShelfBoard")
+surface_material_override/0 = SubResource("Mat_WalnutLight")
+
+[node name="Shelf_B3" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.75, 2.08, 3.0)
+mesh = SubResource("Mesh_ShelfBoard")
+surface_material_override/0 = SubResource("Mat_WalnutLight")
+
+[node name="Shelf_C1" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.75, 0.72, 4.7)
+mesh = SubResource("Mesh_ShelfBoard")
+surface_material_override/0 = SubResource("Mat_WalnutLight")
+
+[node name="Shelf_C2" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.75, 1.4, 4.7)
+mesh = SubResource("Mesh_ShelfBoard")
+surface_material_override/0 = SubResource("Mat_WalnutLight")
+
+[node name="Shelf_C3" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.75, 2.08, 4.7)
+mesh = SubResource("Mesh_ShelfBoard")
+surface_material_override/0 = SubResource("Mat_WalnutLight")
+
+[node name="CabFront_A" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.34, 0.36, 1.3)
+mesh = SubResource("Mesh_ShelfCabFront")
+surface_material_override/0 = SubResource("Mat_WalnutDark")
+
+[node name="CabFront_B" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.34, 0.36, 3.0)
+mesh = SubResource("Mesh_ShelfCabFront")
+surface_material_override/0 = SubResource("Mat_WalnutDark")
+
+[node name="CabFront_C" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.34, 0.36, 4.7)
+mesh = SubResource("Mesh_ShelfCabFront")
+surface_material_override/0 = SubResource("Mat_WalnutDark")
+
+[node name="Book_A1" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.62, 0.86, 0.8)
+mesh = SubResource("Mesh_BookTall")
+surface_material_override/0 = SubResource("Mat_BookRed")
+
+[node name="Book_A2" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.58, 0.83, 0.8)
+mesh = SubResource("Mesh_BookMid")
+surface_material_override/0 = SubResource("Mat_BookBlue")
+
+[node name="Book_A3" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.54, 0.81, 0.8)
+mesh = SubResource("Mesh_BookShort")
+surface_material_override/0 = SubResource("Mat_BookGreen")
+
+[node name="Book_B1" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.62, 1.54, 2.5)
+mesh = SubResource("Mesh_BookTall")
+surface_material_override/0 = SubResource("Mat_BookBrown")
+
+[node name="Book_B2" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.58, 1.54, 2.5)
+mesh = SubResource("Mesh_BookMid")
+surface_material_override/0 = SubResource("Mat_BookRed")
+
+[node name="Book_B3" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.54, 1.51, 2.5)
+mesh = SubResource("Mesh_BookShort")
+surface_material_override/0 = SubResource("Mat_BookBlue")
+
+[node name="Book_C1" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.62, 0.86, 4.2)
+mesh = SubResource("Mesh_BookMid")
+surface_material_override/0 = SubResource("Mat_BookGreen")
+
+[node name="Book_C2" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.58, 0.86, 4.2)
+mesh = SubResource("Mesh_BookTall")
+surface_material_override/0 = SubResource("Mat_BookBrown")
+
+[node name="Book_A4" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.50, 0.83, 1.0)
+mesh = SubResource("Mesh_BookTall")
+surface_material_override/0 = SubResource("Mat_BookBrown")
+
+[node name="Book_A5" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.46, 0.86, 1.0)
+mesh = SubResource("Mesh_BookMid")
+surface_material_override/0 = SubResource("Mat_BookRed")
+
+[node name="Book_A6" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.62, 1.54, 1.0)
+mesh = SubResource("Mesh_BookShort")
+surface_material_override/0 = SubResource("Mat_BookGreen")
+
+[node name="Book_A7" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.58, 1.54, 1.0)
+mesh = SubResource("Mesh_BookTall")
+surface_material_override/0 = SubResource("Mat_BookBlue")
+
+[node name="Book_A8" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.54, 1.51, 1.2)
+mesh = SubResource("Mesh_BookMid")
+surface_material_override/0 = SubResource("Mat_BookRed")
+
+[node name="Book_A9" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.62, 2.22, 0.8)
+mesh = SubResource("Mesh_BookTall")
+surface_material_override/0 = SubResource("Mat_BookBrown")
+
+[node name="Book_A10" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.58, 2.19, 0.8)
+mesh = SubResource("Mesh_BookMid")
+surface_material_override/0 = SubResource("Mat_BookGreen")
+
+[node name="Book_A11" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.54, 2.19, 1.0)
+mesh = SubResource("Mesh_BookShort")
+surface_material_override/0 = SubResource("Mat_BookBlue")
+
+[node name="Book_B4" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.50, 1.54, 2.7)
+mesh = SubResource("Mesh_BookTall")
+surface_material_override/0 = SubResource("Mat_BookGreen")
+
+[node name="Book_B5" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.46, 1.51, 2.7)
+mesh = SubResource("Mesh_BookMid")
+surface_material_override/0 = SubResource("Mat_BookBrown")
+
+[node name="Book_B6" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.62, 0.86, 2.7)
+mesh = SubResource("Mesh_BookShort")
+surface_material_override/0 = SubResource("Mat_BookRed")
+
+[node name="Book_B7" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.58, 0.86, 2.7)
+mesh = SubResource("Mesh_BookTall")
+surface_material_override/0 = SubResource("Mat_BookBlue")
+
+[node name="Book_B8" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.54, 0.83, 3.0)
+mesh = SubResource("Mesh_BookMid")
+surface_material_override/0 = SubResource("Mat_BookGreen")
+
+[node name="Book_B9" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.62, 2.22, 2.4)
+mesh = SubResource("Mesh_BookTall")
+surface_material_override/0 = SubResource("Mat_BookRed")
+
+[node name="Book_B10" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.58, 2.19, 2.6)
+mesh = SubResource("Mesh_BookMid")
+surface_material_override/0 = SubResource("Mat_BookBrown")
+
+[node name="Book_C3" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.54, 0.83, 4.4)
+mesh = SubResource("Mesh_BookShort")
+surface_material_override/0 = SubResource("Mat_BookRed")
+
+[node name="Book_C4" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.50, 0.86, 4.4)
+mesh = SubResource("Mesh_BookTall")
+surface_material_override/0 = SubResource("Mat_BookBlue")
+
+[node name="Book_C5" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.62, 1.54, 4.5)
+mesh = SubResource("Mesh_BookMid")
+surface_material_override/0 = SubResource("Mat_BookGreen")
+
+[node name="Book_C6" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.58, 1.54, 4.5)
+mesh = SubResource("Mesh_BookTall")
+surface_material_override/0 = SubResource("Mat_BookBrown")
+
+[node name="Book_C7" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.54, 1.51, 4.7)
+mesh = SubResource("Mesh_BookShort")
+surface_material_override/0 = SubResource("Mat_BookRed")
+
+[node name="Book_C8" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.62, 2.22, 4.4)
+mesh = SubResource("Mesh_BookTall")
+surface_material_override/0 = SubResource("Mat_BookBlue")
+
+[node name="Book_C9" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.58, 2.22, 4.6)
+mesh = SubResource("Mesh_BookMid")
+surface_material_override/0 = SubResource("Mat_BookGreen")
+
+[node name="FileFolder_A" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.56, 0.74, 1.5)
+mesh = SubResource("Mesh_FileFolder")
+surface_material_override/0 = SubResource("Mat_FileYellow")
+
+[node name="FileFolder_B" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.56, 0.74, 3.3)
+mesh = SubResource("Mesh_FileFolder")
+surface_material_override/0 = SubResource("Mat_FileBlue")
+
+[node name="FileFolder_C" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.75, 0.74, 5.0)
+mesh = SubResource("Mesh_FileFolder")
+surface_material_override/0 = SubResource("Mat_FileYellow")
+
+[node name="AwardBase" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.50, 2.10, 1.5)
+mesh = SubResource("Mesh_AwardBase")
+surface_material_override/0 = SubResource("Mat_AwardGold")
+
+[node name="AwardStar" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.50, 2.18, 1.5)
+mesh = SubResource("Mesh_AwardStar")
+surface_material_override/0 = SubResource("Mat_AwardGold")
+
+[node name="PhotoFrame" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.50, 2.15, 3.2)
+mesh = SubResource("Mesh_PhotoFrame")
+surface_material_override/0 = SubResource("Mat_PhotoFrame")
+
+[node name="PhotoInset" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.49, 2.15, 3.2)
+mesh = SubResource("Mesh_PhotoInset")
+surface_material_override/0 = SubResource("Mat_PhotoImage")
+
+[node name="DecoBox" type="MeshInstance3D" parent="Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.50, 2.12, 4.9)
+mesh = SubResource("Mesh_DecoBox")
+surface_material_override/0 = SubResource("Mat_DecoBox")
+
+[node name="Chairs" type="Node3D" parent="."]
+
+[node name="ExecChair" parent="Chairs" instance=ExtResource("3_exec_chair")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 4.25, 0, 2.5)
+
+[node name="Visitor1" parent="Chairs" instance=ExtResource("1_chair")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 1.5, 0, 2.0)
+
+[node name="Visitor2" parent="Chairs" instance=ExtResource("1_chair")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 1.5, 0, 3.2)
+
+[node name="Decor" type="Node3D" parent="."]
+
+[node name="Art1_Frame" type="MeshInstance3D" parent="Decor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0, 1.8, 6.05)
+mesh = SubResource("Mesh_ArtOuter")
+surface_material_override/0 = SubResource("Mat_ArtFrame")
+
+[node name="Art1_Canvas" type="MeshInstance3D" parent="Decor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0, 1.8, 6.03)
+mesh = SubResource("Mesh_ArtInner")
+surface_material_override/0 = SubResource("Mat_Art1")
+
+
+[node name="Plant_NW" parent="Decor" instance=ExtResource("2_plant")]
+transform = Transform3D(0.240, 0, 0, 0, 0.240, 0, 0, 0, 0.240, 0.6, 0, 0.5)
+
+[node name="Lighting" type="Node3D" parent="."]
+
+[node name="CoveLight1" type="OmniLight3D" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 2.85, 1.5)
+light_color = Color(1.0, 0.92, 0.75, 1)
+light_energy = 0.9
+omni_range = 4.5
+
+[node name="CoveLight2" type="OmniLight3D" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 2.85, 3.0)
+light_color = Color(1.0, 0.92, 0.75, 1)
+light_energy = 1.1
+omni_range = 5.0
+
+[node name="CoveLight3" type="OmniLight3D" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 2.85, 4.5)
+light_color = Color(1.0, 0.92, 0.75, 1)
+light_energy = 0.9
+omni_range = 4.5
+
+[node name="DeskDecor" type="Node3D" parent="."]
+
+[node name="PenHolder" type="MeshInstance3D" parent="DeskDecor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, 0.79, 2.8)
+mesh = SubResource("Mesh_PenHolder")
+surface_material_override/0 = SubResource("Mat_PenHolder")
+
+[node name="Dustbin" type="StaticBody3D" parent="DeskDecor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, 0.275, 1.4)
+
+[node name="Col" type="CollisionShape3D" parent="DeskDecor/Dustbin"]
+shape = SubResource("Shape_Dustbin")
+
+[node name="Mesh" type="MeshInstance3D" parent="DeskDecor/Dustbin"]
+mesh = SubResource("Mesh_Dustbin")
+surface_material_override/0 = SubResource("Mat_Dustbin")
+
+[node name="Rim" type="MeshInstance3D" parent="DeskDecor/Dustbin"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.26, 0)
+mesh = SubResource("Mesh_DustbinRim")
+surface_material_override/0 = SubResource("Mat_DustbinRim")
+
+[node name="Plant_SW" parent="Decor" instance=ExtResource("2_plant")]
+transform = Transform3D(0.200, 0, 0, 0, 0.200, 0, 0, 0, 0.200, 0.6, 0, 5.4)
+

@@ -1,0 +1,156 @@
+[gd_scene load_steps=2 format=3 uid="uid://c7hudscener5fire"]
+
+[ext_resource type="Script" path="res://hud.gd" id="1_hud"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="BurnOverlay" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0, 0, 0.3)
+
+[node name="TopRightContainer" type="MarginContainer" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -280.0
+offset_bottom = 180.0
+grow_horizontal = 0
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TopRightContainer"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ScoreLabel" type="Label" parent="TopRightContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.2, 1)
+theme_override_font_sizes/font_size = 22
+text = "SCORE: 1000"
+horizontal_alignment = 2
+
+[node name="TimerLabel" type="Label" parent="TopRightContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "TIME: 00:00.0"
+horizontal_alignment = 2
+
+[node name="FoamContainer" type="HBoxContainer" parent="TopRightContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TopRightContainer/VBoxContainer/FoamContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Foam: "
+
+[node name="FoamBar" type="ProgressBar" parent="TopRightContainer/VBoxContainer/FoamContainer"]
+custom_minimum_size = Vector2(160, 18)
+layout_mode = 2
+size_flags_vertical = 4
+value = 100.0
+show_percentage = true
+
+[node name="TopCenterContainer" type="MarginContainer" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -250.0
+offset_top = 20.0
+offset_right = 250.0
+offset_bottom = 80.0
+grow_horizontal = 2
+
+[node name="AlertPanel" type="PanelContainer" parent="TopCenterContainer"]
+visible = false
+layout_mode = 2
+
+[node name="AlertLabel" type="Label" parent="TopCenterContainer/AlertPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "ALERT MESSAGE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -100.0
+offset_right = 200.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Crosshair" type="ColorRect" parent="CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(6, 6)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="PromptLabel" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.5, 1)
+theme_override_font_sizes/font_size = 16
+text = "[E] Pick Up Extinguisher"
+horizontal_alignment = 1
+
+[node name="VictoryModal" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -160.0
+offset_right = 220.0
+offset_bottom = 160.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VictoryModal"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="VictoryModal/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.9, 0.4, 1)
+theme_override_font_sizes/font_size = 24
+text = "🔥 FIRE EXTINGUISHED! 🔥"
+horizontal_alignment = 1
+
+[node name="StatsLabel" type="Label" parent="VictoryModal/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Score: 1500
+Time: 00:30.0
+Efficiency: 95%"
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="VictoryModal/VBoxContainer"]
+custom_minimum_size = Vector2(180, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "RESTART SCENARIO"

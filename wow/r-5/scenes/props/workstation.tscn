@@ -1,0 +1,180 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_DeskWhite"]
+albedo_color = Color(0.96, 0.96, 0.97, 1)
+roughness = 0.15
+metallic = 0.03
+
+[sub_resource type="StandardMaterial3D" id="Mat_EdgeSilver"]
+albedo_color = Color(0.78, 0.78, 0.80, 1)
+roughness = 0.18
+metallic = 0.6
+
+[sub_resource type="StandardMaterial3D" id="Mat_PedestalWhite"]
+albedo_color = Color(0.94, 0.94, 0.95, 1)
+roughness = 0.22
+metallic = 0.04
+
+[sub_resource type="StandardMaterial3D" id="Mat_PedestalHandle"]
+albedo_color = Color(0.68, 0.68, 0.70, 1)
+roughness = 0.15
+metallic = 0.75
+
+[sub_resource type="StandardMaterial3D" id="Mat_MonitorDark"]
+albedo_color = Color(0.10, 0.10, 0.12, 1)
+roughness = 0.45
+metallic = 0.3
+
+[sub_resource type="StandardMaterial3D" id="Mat_Screen"]
+albedo_color = Color(0.03, 0.06, 0.10, 1)
+roughness = 0.03
+emission_enabled = true
+emission = Color(0.12, 0.35, 0.85, 1)
+emission_energy_multiplier = 0.65
+
+[sub_resource type="StandardMaterial3D" id="Mat_MonitorBase"]
+albedo_color = Color(0.16, 0.16, 0.18, 1)
+roughness = 0.25
+metallic = 0.55
+
+[sub_resource type="StandardMaterial3D" id="Mat_Keyboard"]
+albedo_color = Color(0.84, 0.84, 0.86, 1)
+roughness = 0.72
+
+[sub_resource type="StandardMaterial3D" id="Mat_KeyboardKeys"]
+albedo_color = Color(0.22, 0.22, 0.24, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_Mouse"]
+albedo_color = Color(0.16, 0.16, 0.18, 1)
+roughness = 0.55
+
+[sub_resource type="BoxShape3D" id="Shape_Desk"]
+size = Vector3(1.2, 0.74, 0.6)
+
+[sub_resource type="BoxMesh" id="Mesh_DeskTop"]
+size = Vector3(1.2, 0.028, 0.6)
+
+[sub_resource type="BoxMesh" id="Mesh_DeskEdge"]
+size = Vector3(1.2, 0.028, 0.028)
+
+[sub_resource type="BoxMesh" id="Mesh_DeskSidePanel"]
+size = Vector3(0.02, 0.72, 0.58)
+
+[sub_resource type="BoxMesh" id="Mesh_DeskBackPanel"]
+size = Vector3(1.16, 0.12, 0.02)
+
+[sub_resource type="BoxMesh" id="Mesh_Pedestal"]
+size = Vector3(0.36, 0.52, 0.42)
+
+[sub_resource type="BoxMesh" id="Mesh_PedestalHandle"]
+size = Vector3(0.10, 0.015, 0.015)
+
+[sub_resource type="BoxMesh" id="Mesh_MonFrame"]
+size = Vector3(0.50, 0.32, 0.028)
+
+[sub_resource type="BoxMesh" id="Mesh_MonScreen"]
+size = Vector3(0.46, 0.28, 0.008)
+
+[sub_resource type="CylinderMesh" id="Mesh_MonNeck"]
+top_radius = 0.016
+bottom_radius = 0.022
+height = 0.10
+
+[sub_resource type="BoxMesh" id="Mesh_MonBase"]
+size = Vector3(0.18, 0.014, 0.13)
+
+[sub_resource type="BoxMesh" id="Mesh_Keyboard"]
+size = Vector3(0.34, 0.01, 0.12)
+
+[sub_resource type="BoxMesh" id="Mesh_KeyArea"]
+size = Vector3(0.32, 0.006, 0.10)
+
+[sub_resource type="BoxMesh" id="Mesh_Mouse"]
+size = Vector3(0.06, 0.025, 0.10)
+
+[node name="Workstation" type="StaticBody3D"]
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.37, 0)
+shape = SubResource("Shape_Desk")
+
+[node name="DeskTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.726, 0)
+mesh = SubResource("Mesh_DeskTop")
+surface_material_override/0 = SubResource("Mat_DeskWhite")
+
+[node name="FrontEdge" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.712, 0.286)
+mesh = SubResource("Mesh_DeskEdge")
+surface_material_override/0 = SubResource("Mat_EdgeSilver")
+
+[node name="SidePanelL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.59, 0.36, 0)
+mesh = SubResource("Mesh_DeskSidePanel")
+surface_material_override/0 = SubResource("Mat_DeskWhite")
+
+[node name="SidePanelR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.59, 0.36, 0)
+mesh = SubResource("Mesh_DeskSidePanel")
+surface_material_override/0 = SubResource("Mat_DeskWhite")
+
+[node name="BackPanel" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66, -0.29)
+mesh = SubResource("Mesh_DeskBackPanel")
+surface_material_override/0 = SubResource("Mat_DeskWhite")
+
+[node name="Pedestal" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.40, 0.26, 0.06)
+mesh = SubResource("Mesh_Pedestal")
+surface_material_override/0 = SubResource("Mat_PedestalWhite")
+
+[node name="Handle1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.40, 0.42, 0.28)
+mesh = SubResource("Mesh_PedestalHandle")
+surface_material_override/0 = SubResource("Mat_PedestalHandle")
+
+[node name="Handle2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.40, 0.30, 0.28)
+mesh = SubResource("Mesh_PedestalHandle")
+surface_material_override/0 = SubResource("Mat_PedestalHandle")
+
+[node name="Handle3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.40, 0.14, 0.28)
+mesh = SubResource("Mesh_PedestalHandle")
+surface_material_override/0 = SubResource("Mat_PedestalHandle")
+
+[node name="MonFrame" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 0.93, -0.22)
+mesh = SubResource("Mesh_MonFrame")
+surface_material_override/0 = SubResource("Mat_MonitorDark")
+
+[node name="MonScreen" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 0.93, -0.205)
+mesh = SubResource("Mesh_MonScreen")
+surface_material_override/0 = SubResource("Mat_Screen")
+
+[node name="MonNeck" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 0.81, -0.22)
+mesh = SubResource("Mesh_MonNeck")
+surface_material_override/0 = SubResource("Mat_MonitorBase")
+
+[node name="MonBase" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 0.747, -0.18)
+mesh = SubResource("Mesh_MonBase")
+surface_material_override/0 = SubResource("Mat_MonitorBase")
+
+[node name="Keyboard" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, 0.745, 0.05)
+mesh = SubResource("Mesh_Keyboard")
+surface_material_override/0 = SubResource("Mat_Keyboard")
+
+[node name="Keys" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, 0.753, 0.05)
+mesh = SubResource("Mesh_KeyArea")
+surface_material_override/0 = SubResource("Mat_KeyboardKeys")
+
+[node name="Mouse" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, 0.752, 0.06)
+mesh = SubResource("Mesh_Mouse")
+surface_material_override/0 = SubResource("Mat_Mouse")
